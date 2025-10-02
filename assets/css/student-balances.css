@@ -1,0 +1,119 @@
+/* Student Balances Page Styles */
+
+/* Balance Overview Cards */
+.balance-overview-cards .card {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.balance-overview-cards .card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15) !important;
+}
+
+.balance-overview-cards .card-body {
+    position: relative;
+}
+
+.balance-overview-cards .card-title {
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.balance-overview-cards .card-value {
+    font-size: 2rem;
+    font-weight: bold;
+    line-height: 1.2;
+}
+
+/* Balance Table Styles */
+#balanceTable {
+    table-layout: fixed;
+    width: 100%;
+}
+
+#balanceTable th, 
+#balanceTable td {
+    vertical-align: middle;
+    padding: 12px 8px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Column Widths */
+#balanceTable th:nth-child(1), 
+#balanceTable td:nth-child(1) { 
+    width: 20%;
+    white-space: normal;
+}
+
+#balanceTable th:nth-child(2), 
+#balanceTable td:nth-child(2) { 
+    width: 15%; 
+}
+
+#balanceTable th:nth-child(3), 
+#balanceTable td:nth-child(3) { 
+    width: 15%; 
+}
+
+#balanceTable th:nth-child(4), 
+#balanceTable td:nth-child(4) { 
+    width: 15%; 
+}
+
+#balanceTable th:nth-child(5), 
+#balanceTable td:nth-child(5) { 
+    width: 15%; 
+}
+
+#balanceTable th:nth-child(6), 
+#balanceTable td:nth-child(6) { 
+    width: 20%; 
+}
+
+/* Table Responsive */
+.table-responsive {
+    overflow-x: auto;
+}
+
+/* Balance Row Hover Effect */
+.balance-row {
+    transition: background-color 0.2s ease;
+}
+
+.balance-row:hover {
+    background-color: rgba(25, 135, 84, 0.05) !important;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+    #balanceTable {
+        font-size: 0.875rem;
+    }
+    
+    #balanceTable th, 
+    #balanceTable td {
+        padding: 8px 4px;
+    }
+    
+    .balance-overview-cards .card-value {
+        font-size: 1.5rem;
+    }
+    
+    .balance-overview-cards .card-title {
+        font-size: 0.8rem;
+    }
+}
+
+@media (max-width: 576px) {
+    .balance-overview-cards .card-value {
+        font-size: 1.25rem;
+    }
+    
+    .balance-overview-cards .card-title {
+        font-size: 0.75rem;
+    }
+}

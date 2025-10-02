@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Masterfiles - Settings</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css" rel="stylesheet">
+    <link href="../../assets/css/app.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+    <nav class="navbar navbar-expand-lg navbar-dark bg-success shadow-sm sticky-top">
+        <div class="container-fluid">
+            <a class="navbar-brand fw-bold d-flex align-items-center" href="../csdl/dashboard.html">
+                <img src="../../assets/images/i.png" alt="CSDL Logo" class="me-2" style="width: 40px; height: 40px; object-fit: contain;">
+                <span>Student Loan Application</span>
+            </a>
+            <button class="btn btn-outline-light d-lg-none" type="button" data-bs-toggle="collapse" data-bs-target="#sidebarMenu" aria-controls="sidebarMenu" aria-expanded="false" aria-label="Toggle sidebar">
+                <i class="bi bi-list"></i>
+            </button>
+            <div class="navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav align-items-center d-none d-lg-flex ms-auto">
+                    <li class="nav-item dropdown me-3">
+                        <a class="nav-link position-relative" href="#" role="button" data-bs-toggle="dropdown">
+                            <i class="bi bi-bell fs-5"></i>
+                            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" id="notificationCount" style="display:none">0</span>
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end shadow-sm" style="width: 280px; min-width:260px;">
+                            <li><h6 class="dropdown-header">Notifications</h6></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <div id="notificationsList"><li><span class="dropdown-item text-muted">No notifications</span></li></div>
+                            <li><hr class="dropdown-divider"></li>
+                            <li>
+                                <div class="d-flex justify-content-between px-3 pb-2">
+                                    <a class="dropdown-item text-center" href="#">View all</a>
+                                    <button class="btn btn-sm btn-link" id="markAllReadBtn">Mark all read</button>
+                                </div>
+                            </li>
+                        </ul>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link d-flex align-items-center" href="#" role="button" data-bs-toggle="dropdown">
+                            <div class="bg-white rounded-circle d-flex align-items-center justify-content-center me-2" style="width: 32px; height: 32px;">
+                                <img id="headerUserAvatarImg" src="https://ui-avatars.com/api/?name=User&background=03600f&color=fff&size=32" alt="User" class="rounded-circle" style="width:28px;height:28px;object-fit:cover">
+                            </div>
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end shadow-sm" style="width: 280px; min-width:260px;">
+                            <li><h6 class="dropdown-header">Account</h6></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="settings.html#profile" data-nav="profile"><i class="bi bi-person me-2"></i>Profile</a></li>
+                            <li><a class="dropdown-item" href="settings.html#system" data-nav="system"><i class="bi bi-gear me-2"></i>Settings</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item text-danger" href="#" id="logoutBtn"><i class="bi bi-box-arrow-right me-2"></i>Logout</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container-fluid">
+        <div class="row">
+            <nav id="sidebarMenu" class="col-md-3 col-lg-2 d-md-block bg-white sidebar collapse shadow-sm px-2 sidebar-toggle-container" style="position: sticky; top: 56px; height: calc(99vh - 56px);">
+                <div class="d-flex flex-column h-100 pt-3 sidebar-scroll">
+                    <button class="btn btn-sm btn-outline-secondary sidebar-toggle-btn" id="sidebarToggleBtn" title="Toggle sidebar">
+                        <i class="bi bi-chevron-right"></i>
+                    </button>
+                    <ul class="nav flex-column gap-2 px-2 mt-1">
+                        <li class="nav-item"><a class="nav-link" href="../csdl/dashboard.html"><i class="bi bi-speedometer2 me-2"></i><span class="link-text">Dashboard</span></a></li>
+                        <li class="nav-item"><a class="nav-link" href="../csdl/loan-management.html"><i class="bi bi-clipboard-data me-2"></i><span class="link-text">Student Loans</span></a></li>
+                        <li class="nav-item"><a class="nav-link" href="../csdl/reports.html"><i class="bi bi-graph-up me-2"></i><span class="link-text">Reports</span></a></li>
+                        <li class="nav-item"><a class="nav-link d-flex justify-content-between align-items-center" data-bs-toggle="collapse" href="#masterfilesMenu"><span><i class="bi bi-collection me-2"></i><span class="link-text">Masterfiles</span></span><i class="bi bi-caret-down-fill small"></i></a>
+                            <div id="masterfilesMenu" class="collapse show ps-1">
+                                <ul class="nav flex-column gap-1">
+                                    <li class="nav-item"><a class="nav-link" href="employees.html"><i class="bi bi-person-badge me-2"></i><span class="link-text">Employees</span></a></li>
+                                    <li class="nav-item"><a class="nav-link" href="students.html"><i class="bi bi-people me-2"></i><span class="link-text">Students</span></a></li>
+                                    <li class="nav-item"><a class="nav-link" href="programs.html"><i class="bi bi-journal me-2"></i><span class="link-text">Programs</span></a></li>
+                                    <li class="nav-item"><a class="nav-link" href="departments.html"><i class="bi bi-building me-2"></i><span class="link-text">Departments</span></a></li>
+                                    <li class="nav-item"><a class="nav-link" href="campus.html"><i class="bi bi-geo-alt me-2"></i><span class="link-text">Campus</span></a></li>
+                                    <li class="nav-item"><a class="nav-link" href="scholarships.html"><i class="bi bi-award me-2"></i><span class="link-text">Scholarships</span></a></li>
+                                    <li class="nav-item"><a class="nav-link" href="school_years.html"><i class="bi bi-calendar3 me-2"></i><span class="link-text">School Years</span></a></li>
+                                    <li class="nav-item"><a class="nav-link" href="year_levels.html"><i class="bi bi-layers me-2"></i><span class="link-text">Year Levels</span></a></li>
+                                    <li class="nav-item"><a class="nav-link active" href="settings.html"><i class="bi bi-gear me-2"></i><span class="link-text">Settings</span></a></li>
+                                </ul>
+                            </div>
+                        </li>
+                    </ul>
+                    <div class="border-top mt-auto pt-3 px-3">
+                        <div class="sidebar-profile-container d-flex align-items-center">
+                            <img id="sidebarProfileAvatar" src="https://ui-avatars.com/api/?name=Admin&background=03600f&color=fff&size=64" class="sidebar-profile-avatar rounded-circle me-2">
+                            <div class="sidebar-profile-text"><div id="sidebarProfileName" class="fw-semibold">Administrator</div><small id="sidebarProfileRole" class="text-muted">CSDL Admin</small></div>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+
+            <main id="mainContent" class="col-md-9 ms-sm-auto col-lg-10 px-md-4">
+                <div class="d-flex justify-content-between align-items-center pt-3 pb-2 mb-3 border-bottom">
+                    <div>
+                        <h1 class="h2 mb-0"><i class="bi bi-gear text-success me-2"></i>Settings</h1>
+                        <small class="text-muted">Manage profile and system configuration</small>
+                    </div>
+                    <nav aria-label="breadcrumb">
+                        <ol class="breadcrumb mb-0">
+                            <li class="breadcrumb-item"><a href="../csdl/dashboard.html"><i class="bi bi-house me-1"></i>Dashboard</a></li>
+                            <li class="breadcrumb-item active" aria-current="page"><i class="bi bi-gear me-1"></i>Settings</li>
+                        </ol>
+                    </nav>
+                </div>
+
+                <ul class="nav nav-tabs mb-3" role="tablist">
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link active d-flex align-items-center gap-2" id="tab-profile" data-bs-toggle="tab" data-bs-target="#pane-profile" type="button" role="tab" aria-controls="pane-profile" aria-selected="true"><i class="bi bi-person-gear"></i> <span>Profile</span></button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link d-flex align-items-center gap-2" id="tab-system" data-bs-toggle="tab" data-bs-target="#pane-system" type="button" role="tab" aria-controls="pane-system" aria-selected="false"><i class="bi bi-sliders"></i> <span>System Settings</span></button>
+                    </li>
+                </ul>
+
+                <div class="tab-content">
+                    <div class="tab-pane fade show active" id="pane-profile" role="tabpanel" aria-labelledby="tab-profile" tabindex="0">
+                        <div class="card shadow-sm mb-3">
+                            <div class="card-header bg-white py-2"><h6 class="mb-0 text-success"><i class="bi bi-person-gear me-2"></i>My Profile</h6></div>
+                            <div class="card-body">
+                                <form class="row g-3" id="profileForm">
+                                    <div class="col-12"><label class="form-label">School ID</label><input id="pf_school_id" class="form-control" disabled></div>
+                                    <div class="col-md-4"><label class="form-label">First Name</label><input id="pf_first_name" class="form-control"></div>
+                                    <div class="col-md-4"><label class="form-label">Middle Name</label><input id="pf_middle_name" class="form-control"></div>
+                                    <div class="col-md-4"><label class="form-label">Last Name</label><input id="pf_last_name" class="form-control"></div>
+                                    <div class="col-md-6"><label class="form-label">Email</label><input id="pf_email" type="email" class="form-control"></div>
+                                    <div class="col-md-6"><label class="form-label">Contact No.</label><input id="pf_contact" class="form-control"></div>
+                                    <div class="col-md-6"><label class="form-label">New Password</label><input id="pf_password" type="password" class="form-control" placeholder="Leave blank to keep current"></div>
+                                    <div class="col-md-6"><label class="form-label">Confirm Password</label><input id="pf_password2" type="password" class="form-control" placeholder="Confirm new password"></div>
+                                    <div class="col-12"><button type="button" class="btn btn-success" id="updateProfileBtn"><i class="bi bi-save me-1"></i>Update Profile</button></div>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="tab-pane fade" id="pane-system" role="tabpanel" aria-labelledby="tab-system" tabindex="0">
+                        <div class="card shadow-sm">
+                            <div class="card-header bg-white py-2"><h6 class="mb-0 text-success"><i class="bi bi-sliders me-2"></i>System Settings</h6></div>
+                            <div class="card-body">
+                                <div class="table-responsive">
+                                    <table class="table align-middle">
+                                        <thead>
+                                            <tr><th>Key</th><th style="width:45%">Value</th><th>Description</th><th class="text-center" style="width:80px;">Save</th></tr>
+                                        </thead>
+                                        <tbody id="settingsTbody"></tbody>
+                                    </table>
+                                </div>
+                                <small class="text-muted">Changes save automatically on input change, or click Save per row.</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <!-- Session Timeout Manager -->
+    <script type="module" src="../../js/auth/sessionManager.js"></script>
+    <script>
+    document.addEventListener('DOMContentLoaded', function(){
+        function showTab(target){ const trigger=document.querySelector(`button[data-bs-target="${target}"]`); if(trigger && window.bootstrap){ new bootstrap.Tab(trigger).show(); } }
+        if(location.hash==='#system'){ showTab('#pane-system'); } else if(location.hash==='#profile'){ showTab('#pane-profile'); }
+        document.querySelectorAll('a[data-nav="profile"]').forEach(a=>a.addEventListener('click', function(e){ e.preventDefault(); showTab('#pane-profile'); }));
+        document.querySelectorAll('a[data-nav="system"]').forEach(a=>a.addEventListener('click', function(e){ e.preventDefault(); showTab('#pane-system'); }));
+    });
+    </script>
+    <script type="module" src="../../js/masterfiles/settings.js"></script>
+</body>
+</html>
+
+

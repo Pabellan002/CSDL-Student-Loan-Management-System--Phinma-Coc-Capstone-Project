@@ -1,0 +1,11 @@
+:root{
+    --brand-primary:#03600f;
+}
+.text-primary{ color: var(--brand-primary) !important; }
+.btn-primary{ background-color: var(--brand-primary) !important; border-color: var(--brand-primary) !important; }
+.btn-primary:hover{ filter: brightness(0.95); }
+.btn-success{ background-color: var(--brand-primary) !important; border-color: var(--brand-primary) !important; }
+.btn-success:hover{ filter: brightness(0.95); }
+.border-success{ border-color: var(--brand-primary) !important; }
+.text-success{ color: var(--brand-primary) !important; }
+.link-success{ color: var(--brand-primary) !important; }

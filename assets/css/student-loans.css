@@ -1,0 +1,135 @@
+/* Student Loans Page Styles */
+
+/* Loan Statistics Cards */
+.loan-statistics-cards .card {
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.loan-statistics-cards .card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15) !important;
+}
+
+.loan-statistics-cards .card-body {
+    position: relative;
+}
+
+.loan-statistics-cards .card-title {
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.loan-statistics-cards .card-value {
+    font-size: 2rem;
+    font-weight: bold;
+    line-height: 1.2;
+}
+
+/* Loan Table Styles */
+#loanTable {
+    width: 100%;
+    min-width: 900px;
+}
+
+#loanTable th, 
+#loanTable td {
+    vertical-align: middle;
+    padding: 15px 12px;
+    white-space: nowrap;
+}
+
+/* Column Widths */
+#loanTable th:nth-child(1), 
+#loanTable td:nth-child(1) { 
+    width: 30%; 
+}
+
+#loanTable th:nth-child(2), 
+#loanTable td:nth-child(2) { 
+    width: 15%; 
+}
+
+#loanTable th:nth-child(3), 
+#loanTable td:nth-child(3) { 
+    width: 15%; 
+}
+
+#loanTable th:nth-child(4), 
+#loanTable td:nth-child(4) { 
+    width: 20%; 
+}
+
+#loanTable th:nth-child(5), 
+#loanTable td:nth-child(5) { 
+    width: 20%; 
+}
+
+/* Badge Styles */
+#loanTable .badge {
+    font-size: 0.875rem;
+    padding: 0.375rem 0.75rem;
+    min-width: 80px;
+}
+
+/* Table Responsive */
+.table-responsive {
+    overflow-x: auto;
+}
+
+/* Clickable Row Hover Effect */
+.clickable-row {
+    transition: background-color 0.2s ease;
+    cursor: pointer;
+}
+
+.clickable-row:hover {
+    background-color: rgba(25, 135, 84, 0.05) !important;
+}
+
+.clickable-row:active {
+    background-color: rgba(25, 135, 84, 0.1) !important;
+}
+
+/* Page Size Select */
+.loan-page-size-select {
+    width: 80px;
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+    #loanTable {
+        font-size: 0.875rem;
+        min-width: 700px;
+    }
+    
+    #loanTable th, 
+    #loanTable td {
+        padding: 10px 8px;
+    }
+    
+    #loanTable .badge {
+        font-size: 0.75rem;
+        padding: 0.25rem 0.5rem;
+        min-width: 60px;
+    }
+    
+    .loan-statistics-cards .card-value {
+        font-size: 1.5rem;
+    }
+    
+    .loan-statistics-cards .card-title {
+        font-size: 0.8rem;
+    }
+}
+
+@media (max-width: 576px) {
+    .loan-statistics-cards .card-value {
+        font-size: 1.25rem;
+    }
+    
+    .loan-statistics-cards .card-title {
+        font-size: 0.75rem;
+    }
+}

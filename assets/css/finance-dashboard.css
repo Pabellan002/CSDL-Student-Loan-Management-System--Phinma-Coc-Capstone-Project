@@ -1,0 +1,13 @@
+/* Finance Dashboard responsive tweaks */
+
+@media (max-width: 576px) {
+    .navbar { padding-top: .25rem; padding-bottom: .25rem; }
+    .navbar .navbar-brand img { width: 40px; height: 40px; }
+    .navbar .navbar-brand span { font-size: 1rem; }
+    .navbar .navbar-toggler { padding: .15rem .35rem; border-width: 0; }
+    .navbar .navbar-toggler .bi-list { font-size: 1.1rem; }
+    .h2 { font-size: 1.25rem; }
+    #sidebarMenu { top: 56px !important; height: calc(99vh - 56px) !important; }
+}
+
+

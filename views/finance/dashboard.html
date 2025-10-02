@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Finance Dashboard - CSDL Student Loan</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css" rel="stylesheet">
+    <link href="../../assets/css/app.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/simple-datatables@9.0.3/dist/style.css">
+    <link href="../../assets/css/finance-dashboard.css" rel="stylesheet">
+    </head>
+<body class="bg-light">
+    <nav class="navbar navbar-expand-lg navbar-dark bg-success shadow-sm sticky-top">
+        <div class="container-fluid">
+            <a class="navbar-brand fw-bold d-flex align-items-center" href="#">
+                <img src="../../assets/images/i.png" alt="CSDL Logo" class="me-2" style="width: 40px; height: 40px; object-fit: contain;">
+                <span>Student Loan Application</span>
+            </a>
+            <button class="navbar-toggler btn btn-outline-light border-0 d-lg-none" type="button" aria-label="Toggle navigation">
+                <i class="bi bi-list"></i>
+            </button>
+            <div class="navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav align-items-center d-none d-lg-flex ms-auto">
+                    <li class="nav-item dropdown me-3">
+                        <a class="nav-link position-relative" href="#" role="button" data-bs-toggle="dropdown">
+                            <i class="bi bi-bell fs-5"></i>
+                            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" id="notificationBadge" style="display:none">0</span>
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end shadow-sm" style="width: 260px; min-width:240px;">
+                            <li><h6 class="dropdown-header">Notifications</h6></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <div id="notificationList"><li><span class="dropdown-item text-muted">No notifications</span></li></div>
+                            <li><hr class="dropdown-divider"></li>
+                            <li>
+                                <div class="d-flex justify-content-end px-3 pb-2">
+                                    <button class="btn btn-sm btn-link" id="markAllReadBtn">Mark all read</button>
+                                </div>
+                            </li>
+                        </ul>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link d-flex align-items-center" href="#" role="button" data-bs-toggle="dropdown">
+                            <div class="bg-white rounded-circle d-flex align-items-center justify-content-center me-2" style="width: 32px; height: 32px;">
+                                <img id="headerUserAvatarImg" src="https://ui-avatars.com/api/?name=User&background=198754&color=fff&size=32" alt="User" class="rounded-circle" style="width:28px;height:28px;object-fit:cover">
+                            </div>
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end shadow-sm" style="width: 260px; min-width:240px;">
+                            <li><h6 class="dropdown-header">Account</h6></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="settings.html#profile"><i class="bi bi-person me-2"></i>Profile</a></li>
+                            <li><a class="dropdown-item" href="settings.html#change-password"><i class="bi bi-gear me-2"></i>Change Password</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item text-danger" href="#" id="logoutBtn"><i class="bi bi-box-arrow-right me-2"></i>Logout</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container-fluid p-0">
+        <div class="row g-0">
+            <nav id="sidebarMenu" class="col-md-3 col-lg-2 d-md-block bg-white sidebar collapse shadow-sm px-2 sidebar-toggle-container" style="position: sticky; top: 56px; height: calc(99vh - 56px);">
+                <div class="d-flex flex-column h-100 pt-3 sidebar-scroll">
+                    <button class="btn btn-sm btn-outline-secondary sidebar-toggle-btn" id="sidebarToggleBtn" title="Toggle sidebar">
+                        <i class="bi bi-chevron-right"></i>
+                    </button>
+                    <ul class="nav flex-column gap-2 px-2 mt-1">
+                        <li class="nav-item"><a class="nav-link active" href="#"><i class="bi bi-speedometer2 me-2"></i><span class="link-text">Dashboard</span></a></li>
+                        <li class="nav-item"><a class="nav-link" href="balances.html"><i class="bi bi-cash-coin me-2"></i><span class="link-text">Balances</span></a></li>
+                        <li class="nav-item"><a class="nav-link" href="student-loans.html"><i class="bi bi-clipboard-data me-2"></i><span class="link-text">Student Loans</span></a></li>
+                        <li class="nav-item"><a class="nav-link" href="settings.html"><i class="bi bi-gear me-2"></i><span class="link-text">Settings</span></a></li>
+                    </ul>
+                    <div class="border-top mt-auto pt-3 px-3">
+                        <div class="d-flex align-items-center sidebar-profile-container">
+                            <img id="sidebarProfileAvatar" src="https://ui-avatars.com/api/?name=Finance&background=198754&color=fff&size=64" alt="User" class="rounded-circle me-2 sidebar-profile-avatar" style="width:40px;height:40px;object-fit:cover">
+                            <div class="sidebar-profile-text">
+                                <div id="sidebarProfileName" class="fw-semibold">Finance</div>
+                                <small id="sidebarProfileRole" class="text-muted">Finance</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+
+            <main id="mainContent" class="col-md-9 ms-sm-auto col-lg-10 px-md-4">
+                <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3">
+                    <div>
+                        <h1 class="h2 mb-0">Finance Dashboard</h1>
+                        <small class="text-muted">Overview</small>
+                    </div>
+                    
+                </div>
+
+                <div class="row g-3" id="statsRow">
+                    <div class="col-sm-6 col-md-4 col-lg-3"><div class="card stat-card"><div class="card-body stat-body text-center"><div><div class="stat-title">In Finance Review</div><div class="stat-value" id="statInFinance">0</div></div></div></div></div>
+                    <div class="col-sm-6 col-md-4 col-lg-3"><div class="card stat-card"><div class="card-body stat-body text-center"><div><div class="stat-title">Sent to COO</div><div class="stat-value" id="statSentToCoo">0</div></div></div></div></div>
+                    <div class="col-sm-6 col-md-4 col-lg-3"><div class="card stat-card"><div class="card-body stat-body text-center"><div><div class="stat-title">Completed Today</div><div class="stat-value" id="statCompletedToday">0</div></div></div></div></div>
+                    <div class="col-sm-6 col-md-4 col-lg-3"><div class="card stat-card"><div class="card-body stat-body text-center"><div><div class="stat-title">Declined Today</div><div class="stat-value" id="statDeclinedToday">0</div></div></div></div></div>
+                </div>
+
+                <!-- Charts and Recent Loans -->
+                <div class="row g-4 mt-2">
+                    <div class="col-lg-8">
+                        <div id="cardDept" class="card shadow-sm mb-3">
+                            <div class="card-header bg-white d-flex align-items-center"><span class="fw-semibold">Departments with Students</div>
+                            <div class="card-body">
+                                <canvas id="chartDeptStudents" height="70"></canvas>
+                            </div>
+                        </div>
+                        <div id="cardMonthly" class="card shadow-sm mb-3">
+                            <div class="card-header bg-white d-flex align-items-center justify-content-between">
+                                <span class="fw-semibold">Monthly Loan Applications (Last 12 months)</span>
+                                <div class="d-flex align-items-center gap-2">
+                                    <input type="month" id="monthPicker" class="form-control form-control-sm" style="width:165px">
+                                </div>
+                            </div>
+                            <div class="card-body">
+                                <canvas id="chartLoansCombined" height="120"></canvas>
+                            </div>
+                        </div>
+                        
+                    </div>
+                    <div class="col-lg-4">
+                        <div id="cardRecentLoans" class="card shadow-sm h-45">
+                            <div class="card-header bg-white d-flex align-items-center"><span class="fw-semibold">Recent Loans</span></div>
+                            <div id="recentLoansBody" class="card-body" style="overflow-y: auto;">
+                                <div class="table-responsive" style="overflow-x:auto;">
+                                    <table class="table table-hover align-middle" id="recentLoansTable" style="min-width: 520px;">
+                                        <thead>
+                                            <tr>
+                                                <th>Application No</th>
+                                                <th>Student</th>
+                                                <th>Status</th>
+                                                <th class="text-end">Amount</th>
+                                                <th>Date</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody></tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                        <div id="cardHighLow" class="card shadow-sm mt-5">
+                            <div class="card-header bg-white d-flex align-items-center"><span class="fw-semibold">Students with High or Low Balances</span></div>
+                            <div id="highLowBody" class="card-body">
+                                <canvas id="chartBalancesHighLow" height="150"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                
+            </main>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script type="module" src="../../js/auth/sessionChecker.js"></script>
+    <script type="module" src="../../js/auth/sessionManager.js"></script>
+    <script type="module" src="../../js/finance/dashboard.js"></script>
+</body>
+</html>
+</body>
+</html>
+
+

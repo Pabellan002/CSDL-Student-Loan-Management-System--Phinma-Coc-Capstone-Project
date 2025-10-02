@@ -1,0 +1,186 @@
+/* Custom styles for settings page layout - Natural sizing */
+.tab-content {
+    min-height: auto;
+}
+
+.card.h-100 {
+    min-height: auto;
+    height: auto;
+}
+
+.card-body.d-flex.flex-column {
+    min-height: auto;
+}
+
+/* Ensure proper spacing for profile and contact cards */
+.row.g-4.h-100 {
+    min-height: auto;
+    height: auto;
+}
+
+/* Equal height columns - only when needed */
+.row > .col-lg-6,
+.row > .col-lg-8,
+.row > .col-lg-4 {
+    display: flex;
+    flex-direction: column;
+}
+
+.row > .col-lg-6 > .card,
+.row > .col-lg-8 > .card,
+.row > .col-lg-4 > .card {
+    flex: 1;
+    min-height: 0;
+}
+
+/* Make sure buttons are properly sized */
+.btn-success:not(.btn-lg) {
+    padding: 0.5rem 1rem;
+    font-size: 0.875rem;
+}
+
+/* Profile info styling */
+.profile-field {
+    background-color: #f8f9fa;
+    border-radius: 0.375rem;
+    padding: 1rem;
+    margin-bottom: 0.75rem;
+}
+
+/* OTP Modal Positioning */
+.modal {
+    z-index: 9999;
+}
+
+.modal-dialog {
+    max-width: 500px;
+}
+
+.modal-backdrop {
+    z-index: 9998;
+}
+
+/* Ensure modal is always visible */
+.modal.show {
+    display: block !important;
+}
+
+/* Profile info grid improvements */
+.profile-info-grid .col-md-6 {
+    margin-bottom: 1rem;
+}
+
+.profile-info-card {
+    min-height: 80px;
+}
+
+/* Navigation tabs - ensure side by side on all screen sizes */
+.nav-tabs {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    width: 100%;
+    border-bottom: 1px solid #dee2e6;
+}
+
+.nav-tabs .nav-item {
+    flex: 1;
+    min-width: 0;
+    max-width: 50%;
+}
+
+.nav-tabs .nav-item:first-child {
+    margin-right: 0;
+}
+
+.nav-tabs .nav-item:last-child {
+    margin-left: 0;
+}
+
+.nav-tabs .nav-link {
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-size: 0.875rem;
+    text-align: center;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.25rem;
+}
+
+.nav-tabs .nav-link span {
+    flex-shrink: 0;
+}
+
+/* Mobile responsive adjustments */
+@media (max-width: 768px) {
+    .nav-tabs .nav-link {
+        padding: 0.5rem 0.5rem;
+        font-size: 0.8rem;
+    }
+    
+    .nav-tabs .nav-link i {
+        font-size: 0.9rem;
+        margin-right: 0.25rem;
+    }
+    
+    .nav-tabs .nav-link span {
+        display: none;
+    }
+}
+
+@media (max-width: 576px) {
+    .nav-tabs .nav-link {
+        padding: 0.4rem 0.3rem;
+        font-size: 0.75rem;
+    }
+}
+
+.profile-field i {
+    color: #198754;
+    font-size: 1.2rem;
+}
+
+/* Contact form styling */
+.input-group-text {
+    background-color: #f8f9fa;
+    border-color: #dee2e6;
+}
+
+/* Captcha styling */
+.captcha-input {
+    font-weight: bold;
+    font-size: 1.1rem;
+}
+
+/* Remove number input spinners */
+.captcha-input::-webkit-outer-spin-button,
+.captcha-input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+.captcha-input[type=number] {
+    -moz-appearance: textfield;
+}
+
+/* Remove spinners from OTP input as well */
+#otpCode::-webkit-outer-spin-button,
+#otpCode::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+
+#otpCode[type=number] {
+    -moz-appearance: textfield;
+}
+
+/* Remove fixed heights to prevent scrolling */
+.card {
+    height: auto !important;
+}
+
+.card-body {
+    height: auto !important;
+}

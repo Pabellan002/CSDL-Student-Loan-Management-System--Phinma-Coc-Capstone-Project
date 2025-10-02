@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Masterfiles - Year Levels</title>
+	<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+	<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+	<link href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css" rel="stylesheet">
+	<link href="../../assets/css/app.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+	<nav class="navbar navbar-expand-lg navbar-dark bg-success shadow-sm sticky-top">
+		<div class="container-fluid">
+			<a class="navbar-brand fw-bold d-flex align-items-center" href="../csdl/dashboard.html">
+				<img src="../../assets/images/i.png" alt="CSDL Logo" class="me-2" style="width: 40px; height: 40px; object-fit: contain;">
+				<span>Student Loan Application</span>
+			</a>
+			<button class="btn btn-outline-light d-lg-none" type="button" data-bs-toggle="collapse" data-bs-target="#sidebarMenu"><i class="bi bi-list"></i></button>
+			<div class="navbar-collapse" id="navbarNav">
+				<ul class="navbar-nav align-items-center d-none d-lg-flex ms-auto">
+					<li class="nav-item dropdown me-3">
+						<a class="nav-link position-relative" href="#" role="button" data-bs-toggle="dropdown">
+							<i class="bi bi-bell fs-5"></i>
+							<span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" id="notificationCount" style="display:none">0</span>
+						</a>
+						<ul class="dropdown-menu dropdown-menu-end shadow-sm" style="width: 280px; min-width:260px;">
+							<li><h6 class="dropdown-header">Notifications</h6></li>
+							<li><hr class="dropdown-divider"></li>
+							<div id="notificationsList"><li><span class="dropdown-item text-muted">No notifications</span></li></div>
+							<li><hr class="dropdown-divider"></li>
+							<li>
+								<div class="d-flex justify-content-between px-3 pb-2">
+									<a class="dropdown-item text-center" href="#">View all</a>
+									<button class="btn btn-sm btn-link" id="markAllReadBtn">Mark all read</button>
+								</div>
+							</li>
+						</ul>
+					</li>
+					<li class="nav-item dropdown">
+						<a class="nav-link d-flex align-items-center" href="#" role="button" data-bs-toggle="dropdown">
+							<div class="bg-white rounded-circle d-flex align-items-center justify-content-center me-2" style="width: 32px; height: 32px;">
+								<img id="headerUserAvatarImg" src="https://ui-avatars.com/api/?name=User&background=03600f&color=fff&size=32" alt="User" class="rounded-circle" style="width:28px;height:28px;object-fit:cover">
+							</div>
+						</a>
+						<ul class="dropdown-menu dropdown-menu-end shadow-sm" style="width: 280px; min-width:260px;">
+							<li><h6 class="dropdown-header">Account</h6></li>
+							<li><hr class="dropdown-divider"></li>
+							<li><a class="dropdown-item" href="settings.html#profile"><i class="bi bi-person me-2"></i>Profile</a></li>
+											<li><a class="dropdown-item" href="settings.html#system"><i class="bi bi-gear me-2"></i>Settings</a></li>
+							<li><hr class="dropdown-divider"></li>
+							<li><a class="dropdown-item text-danger" href="#" id="logoutBtn"><i class="bi bi-box-arrow-right me-2"></i>Logout</a></li>
+						</ul>
+					</li>
+				</ul>
+			</div>
+		</div>
+	</nav>
+
+	<div class="container-fluid">
+		<div class="row">
+			<nav id="sidebarMenu" class="col-md-3 col-lg-2 d-md-block bg-white sidebar collapse shadow-sm px-2 sidebar-toggle-container" style="position: sticky; top: 56px; height: calc(99vh - 56px);">
+				<div class="d-flex flex-column h-100 pt-3 sidebar-scroll">
+					<!-- Sidebar Toggle Button -->
+					<button class="btn btn-sm btn-outline-secondary sidebar-toggle-btn" id="sidebarToggleBtn" title="Toggle sidebar">
+						<i class="bi bi-chevron-right"></i>
+					</button>
+					
+					<ul class="nav flex-column gap-2 px-2 mt-1">
+						<li class="nav-item"><a class="nav-link" href="../csdl/dashboard.html"><i class="bi bi-speedometer2 me-2"></i><span class="link-text">Dashboard</span></a></li>
+                        <li class="nav-item"><a class="nav-link" href="../csdl/loan-management.html"><i class="bi bi-clipboard-data me-2"></i><span class="link-text">Student Loans</span></a></li>
+                        <li class="nav-item"><a class="nav-link" href="../csdl/reports.html"><i class="bi bi-graph-up me-2"></i><span class="link-text">Reports</span></a></li>
+                        <li class="nav-item"><a class="nav-link d-flex justify-content-between align-items-center" data-bs-toggle="collapse" href="#masterfilesMenu"><span><i class="bi bi-collection me-2"></i><span class="link-text">Masterfiles</span></span><i class="bi bi-caret-down-fill small"></i></a>
+							<div id="masterfilesMenu" class="collapse show ps-1">
+								<ul class="nav flex-column gap-1">
+								<li class="nav-item"><a class="nav-link" href="employees.html"><i class="bi bi-person-badge me-2"></i><span class="link-text">Employees</span></a></li>
+									<li class="nav-item"><a class="nav-link" href="students.html"><i class="bi bi-people me-2"></i><span class="link-text">Students</span></a></li>
+									<li class="nav-item"><a class="nav-link" href="programs.html"><i class="bi bi-journal me-2"></i><span class="link-text">Programs</span></a></li>
+									<li class="nav-item"><a class="nav-link" href="departments.html"><i class="bi bi-building me-2"></i><span class="link-text">Departments</span></a></li>
+									<li class="nav-item"><a class="nav-link" href="campus.html"><i class="bi bi-geo-alt me-2"></i><span class="link-text">Campus</span></a></li>
+									<li class="nav-item"><a class="nav-link" href="scholarships.html"><i class="bi bi-award me-2"></i><span class="link-text">Scholarships</span></a></li>
+									<li class="nav-item"><a class="nav-link" href="school_years.html"><i class="bi bi-calendar3 me-2"></i><span class="link-text">School Years</span></a></li>
+									<li class="nav-item"><a class="nav-link active" href="year_levels.html"><i class="bi bi-layers me-2"></i><span class="link-text">Year Levels</span></a></li>
+									<li class="nav-item"><a class="nav-link" href="settings.html"><i class="bi bi-gear me-2"></i><span class="link-text">Settings</span></a></li>
+								</ul>
+							</div>
+						</li>
+					</ul>
+					<div class="border-top mt-auto pt-3 px-3">
+						<div class="sidebar-profile-container d-flex align-items-center">
+							<img id="sidebarProfileAvatar" src="https://ui-avatars.com/api/?name=Admin&background=03600f&color=fff&size=64" class="sidebar-profile-avatar rounded-circle me-2">
+							<div class="sidebar-profile-text"><div id="sidebarProfileName" class="fw-semibold">Administrator</div><small id="sidebarProfileRole" class="text-muted">CSDL Admin</small></div>
+						</div>
+					</div>
+				</div>
+			</nav>
+
+			<main id="mainContent" class="col-md-9 ms-sm-auto col-lg-10 px-md-4">
+				<!-- Page Header -->
+				<div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-2 pb-3 mb-3 border-bottom">
+					<div>
+						<h1 class="h2 mb-0 d-flex align-items-center">
+							<i class="bi bi-layers text-success me-2"></i>
+							Year Levels Management
+						</h1>
+						<small class="text-muted">Manage academic year levels and classifications</small>
+					</div>
+					<nav aria-label="breadcrumb">
+						<ol class="breadcrumb mb-0">
+							<li class="breadcrumb-item"><a href="../csdl/dashboard.html"><i class="bi bi-house me-1"></i>Dashboard</a></li>
+							<li class="breadcrumb-item"><a href="#"><i class="bi bi-collection me-1"></i>Masterfiles</a></li>
+							<li class="breadcrumb-item active" aria-current="page"><i class="bi bi-layers me-1"></i>Year Levels</li>
+						</ol>
+					</nav>
+				</div>
+
+				<div class="row mb-4 g-3">
+					<div class="col-xl col-lg-4 col-md-6 col-sm-12">
+						<div class="card stat-card">
+							<div class="card-body stat-body text-center">
+								<div class="stat-title">Total Year Levels</div>
+								<div class="stat-value" id="ylTotal">0</div>
+							</div>
+						</div>
+					</div>
+					<div class="col-xl col-lg-4 col-md-6 col-sm-12">
+						<div class="card stat-card">
+							<div class="card-body stat-body text-center">
+								<div class="stat-title">College</div>
+								<div class="stat-value" id="ylCollege">0</div>
+							</div>
+						</div>
+					</div>
+					<div class="col-xl col-lg-4 col-md-6 col-sm-12">
+						<div class="card stat-card">
+							<div class="card-body stat-body text-center">
+								<div class="stat-title">Senior High</div>
+								<div class="stat-value" id="ylSeniorHigh">0</div>
+							</div>
+						</div>
+					</div>
+				</div>
+
+				<div class="card shadow-sm">
+					<div class="card-header bg-white py-3">
+						<div class="d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center gap-3">
+							<div class="d-flex align-items-center gap-2">
+								<i class="bi bi-table text-success fs-5"></i>
+								<h5 class="mb-0 fw-semibold">Year Levels Directory</h5>
+								<span class="badge bg-success-subtle text-success" id="totalCount">0 year levels</span>
+							</div>
+							<div class="d-flex align-items-center gap-2">
+								<!-- Refresh Button -->
+								<button class="btn btn-outline-success btn-sm" id="refreshBtn" title="Refresh data">
+									<i class="bi bi-arrow-clockwise me-1"></i>
+									Refresh
+								</button>
+								<!-- Add Year Level Button -->
+								<button class="btn btn-success btn-sm" id="btnAddYl">
+									<i class="bi bi-plus-lg me-1"></i>
+									Add Year Level
+								</button>
+								<!-- Export Button -->
+								<button class="btn btn-outline-success btn-sm" id="btnExportYl" title="Export to Excel/CSV">
+									<i class="bi bi-download me-1"></i>
+									Export
+								</button>
+							</div>
+						</div>
+						
+						<!-- Filters Row -->
+						<div class="d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center gap-3 mt-3">
+							<div class="d-flex flex-wrap align-items-center gap-2 filters-wrap">
+								<div class="d-flex align-items-center me-2">
+									<select id="ylTypeFilter" class="form-select form-select-sm" style="width:140px">
+										<option value="all">All Types</option>
+										<option value="college">College</option>
+										<option value="senior_high">Senior High</option>
+									</select>
+								</div>
+							</div>
+							<div class="d-flex align-items-center gap-2">
+								<!-- Search Input -->
+								<div class="position-relative">
+									<i class="bi bi-search position-absolute top-50 start-0 translate-middle-y ms-2 text-muted"></i>
+									<input id="ylSearch" type="search" class="form-control form-control-sm ps-4" placeholder="Search year levels..." style="width:200px;">
+								</div>
+							</div>
+						</div>
+					</div>
+					<div class="card-body p-0">
+						<div class="table-responsive">
+							<table class="table table-hover mb-0" id="ylTable">
+								<thead class="table-light">
+									<tr>
+										<th class="border-0 text-nowrap sortable" data-sort="year_level_code">
+											<i class="bi bi-tag me-1 text-success"></i>
+											Code
+										</th>
+										<th class="border-0 text-nowrap sortable" data-sort="year_level_name">
+											<i class="bi bi-layers me-1 text-success"></i>
+											Name
+										</th>
+										<th class="border-0 text-nowrap sortable" data-sort="year_level_type">
+											<i class="bi bi-mortarboard me-1 text-success"></i>
+											Type
+										</th>
+										<th class="border-0 text-nowrap text-end" style="width: 100px;">
+											<i class="bi bi-gear me-1 text-success"></i>
+											Actions
+										</th>
+									</tr>
+								</thead>
+								<tbody></tbody>
+							</table>
+						</div>
+					<!-- Pagination -->
+					<div class="card-footer bg-white d-flex flex-column flex-md-row justify-content-between align-items-center py-3 pagination-footer border-top">
+						<div class="d-flex align-items-center gap-2 mb-2 mb-md-0">
+							<label class="form-label mb-0 text-muted small">Show:</label>
+							<select id="ylPageSize" class="form-select form-select-sm" style="width:80px">
+								<option value="10">10</option>
+								<option value="25" selected>25</option>
+								<option value="50">50</option>
+								<option value="100">100</option>
+							</select>
+							<span class="text-muted small">entries per page</span>
+						</div>
+						<div class="d-flex align-items-center gap-2">
+							<button class="btn btn-sm btn-outline-success" id="ylPrev">
+								<i class="bi bi-chevron-left me-1"></i>
+								Previous
+							</button>
+							<span class="text-muted small px-3" id="ylPageInfo">Page 1 of 1</span>
+							<button class="btn btn-sm btn-outline-success" id="ylNext">
+								Next
+								<i class="bi bi-chevron-right ms-1"></i>
+							</button>
+						</div>
+					</div>
+					</div>
+				</div>
+			</main>
+		</div>
+	</div>
+
+	<!-- Add/Edit Year Level Modal -->
+	<div class="modal fade" id="ylModal" tabindex="-1" data-bs-backdrop="static" data-bs-keyboard="false">
+		<div class="modal-dialog modal-dialog-centered">
+			<div class="modal-content border-0 shadow">
+				<div class="modal-header bg-success text-white border-0">
+					<h5 class="modal-title d-flex align-items-center" id="ylModalTitle">
+						<i class="bi bi-plus-circle me-2"></i>
+						Add Year Level
+					</h5>
+					<button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+				</div>
+				<div class="modal-body p-4">
+					<form class="row g-3">
+						<input type="hidden" id="year_level_id">
+						<div class="col-md-6">
+							<label class="form-label fw-semibold">
+								<i class="bi bi-tag me-2 text-success"></i>
+								Code
+							</label>
+							<input id="year_level_code" type="text" class="form-control form-control-lg" placeholder="Enter year level code..." required>
+							<div class="form-text">
+								<i class="bi bi-info-circle me-1"></i>
+								Enter a unique code for the year level (e.g., 1ST, 2ND, 3RD)
+							</div>
+						</div>
+						<div class="col-md-6">
+							<label class="form-label fw-semibold">
+								<i class="bi bi-layers me-2 text-success"></i>
+								Name
+							</label>
+							<input id="year_level_name" type="text" class="form-control form-control-lg" placeholder="Enter year level name..." required>
+							<div class="form-text">
+								<i class="bi bi-info-circle me-1"></i>
+								Enter the full name of the year level (e.g., First Year, Second Year)
+							</div>
+						</div>
+						<div class="col-md-6">
+							<label class="form-label fw-semibold">
+								<i class="bi bi-mortarboard me-2 text-success"></i>
+								Type
+							</label>
+							<select id="year_level_type" class="form-select form-select-lg" required>
+								<option value="">Select type...</option>
+								<option value="college">College</option>
+								<option value="senior_high">Senior High</option>
+							</select>
+							<div class="form-text">
+								<i class="bi bi-info-circle me-1"></i>
+								Choose the educational level type
+							</div>
+						</div>
+					</form>
+				</div>
+				<div class="modal-footer border-0 bg-light">
+					<button type="button" class="btn btn-secondary px-4 me-2" data-bs-dismiss="modal">
+						<i class="bi bi-x-lg me-2"></i>Cancel
+					</button>
+					<button type="button" id="saveYlBtn" class="btn btn-success px-4">
+						<i class="bi bi-check-lg me-2"></i>Save Year Level
+					</button>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<!-- View Year Level Modal -->
+	<div class="modal fade" id="ylViewModal" tabindex="-1" data-bs-backdrop="true" data-bs-keyboard="true">
+		<div class="modal-dialog modal-dialog-centered">
+			<div class="modal-content border-0 shadow">
+				<div class="modal-header bg-success text-white border-0">
+					<h5 class="modal-title d-flex align-items-center">
+						<i class="bi bi-layers me-2"></i>
+						Year Level Details
+					</h5>
+					<button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+				</div>
+				<div class="modal-body p-4">
+					<div class="text-center mb-4">
+						<div class="bg-success bg-opacity-10 rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 80px; height: 80px;">
+							<i class="bi bi-layers text-success" style="font-size: 2rem;"></i>
+						</div>
+						<h6 class="text-success mb-1">Year Level Information</h6>
+						<p class="text-muted small mb-0">View year level details</p>
+					</div>
+					
+					<div class="card border-0 bg-light">
+						<div class="card-body">
+							<div class="row g-3">
+								<div class="col-md-6">
+									<label class="form-label fw-semibold text-muted small mb-2">Code</label>
+									<div class="form-control-plaintext bg-white border rounded p-3 fw-semibold" id="viewYlCode"></div>
+								</div>
+								<div class="col-md-6">
+									<label class="form-label fw-semibold text-muted small mb-2">Name</label>
+									<div class="form-control-plaintext bg-white border rounded p-3" id="viewYlName"></div>
+								</div>
+								<div class="col-md-6">
+									<label class="form-label fw-semibold text-muted small mb-2">Type</label>
+									<div class="form-control-plaintext bg-white border rounded p-3" id="viewYlType"></div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+				<div class="modal-footer border-0 bg-light">
+					<button type="button" class="btn btn-secondary px-4" data-bs-dismiss="modal">
+						<i class="bi bi-x-lg me-2"></i>Close
+					</button>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+	<script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+	<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.7.3/dist/sweetalert2.all.min.js"></script>
+	<!-- jsPDF for PDF export -->
+	<script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+	<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.31/jspdf.plugin.autotable.min.js"></script>
+	<!-- Session Timeout Manager -->
+	<script type="module" src="../../js/auth/sessionManager.js"></script>
+	<script type="module" src="../../js/masterfiles/year_levels.js"></script>
+</body>
+</html>

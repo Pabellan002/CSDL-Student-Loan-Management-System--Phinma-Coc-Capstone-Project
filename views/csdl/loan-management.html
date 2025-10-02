@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loan Management - CSDL Student Loan Management System</title>
+    
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+    <!-- SweetAlert2 -->
+    <link href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css" rel="stylesheet">
+    <!-- App Theme CSS -->
+    <link href="../../assets/css/app.css" rel="stylesheet">
+    <!-- Simple-DataTables CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/simple-datatables@9.0.3/dist/style.css">
+</head>
+<body class="bg-light">
+    <!-- Header -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-success shadow-sm sticky-top">
+        <div class="container-fluid">
+
+            <!-- Brand -->
+            <a class="navbar-brand fw-bold d-flex align-items-center" href="#">
+                <img src="../../assets/images/i.png" alt="CSDL Logo" class="me-2" style="width: 40px; height: 40px; object-fit: contain;">
+                <span>Student Loan Application</span>
+            </a>
+
+            <!-- Mobile Toggle -->
+
+            <!-- Mobile Sidebar Toggle (handled by SidebarManager) -->
+            <button class="navbar-toggler btn btn-outline-light border-0 d-lg-none" type="button" aria-label="Toggle sidebar">
+                <i class="bi bi-list"></i>
+            </button>
+
+            <!-- Navbar Items -->
+            <div class="navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav align-items-center d-none d-lg-flex ms-auto">
+                    <!-- Notifications -->
+                    <li class="nav-item dropdown me-3">
+                        <a class="nav-link position-relative" href="#" role="button" data-bs-toggle="dropdown">
+                            <i class="bi bi-bell fs-5"></i>
+                            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" id="notificationCount" style="display:none">0</span>
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end shadow-sm" style="width: 280px; min-width:260px;">
+                            <li><h6 class="dropdown-header">Notifications</h6></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <div id="notificationsList"><li><span class="dropdown-item text-muted">No notifications</span></li></div>
+                            <li><hr class="dropdown-divider"></li>
+                            <li>
+                                <div class="d-flex justify-content-between px-3 pb-2">
+                                    <a class="dropdown-item text-center" href="#">View all</a>
+                                    <button class="btn btn-sm btn-link" id="markAllReadBtn">Mark all read</button>
+                                </div>
+                            </li>
+                        </ul>
+                    </li>
+
+                                         <!-- Profile Dropdown -->
+                     <li class="nav-item dropdown">
+                         <a class="nav-link d-flex align-items-center" href="#" role="button" data-bs-toggle="dropdown">
+                             <div class="bg-white rounded-circle d-flex align-items-center justify-content-center me-2" style="width: 32px; height: 32px;">
+                                 <img id="headerUserAvatarImg" src="https://ui-avatars.com/api/?name=User&background=03600f&color=fff&size=32" alt="User" class="rounded-circle" style="width:28px;height:28px;object-fit:cover">
+                             </div>
+                         </a>
+                         <ul class="dropdown-menu dropdown-menu-end shadow-sm" style="width: 280px; min-width:260px;">
+                             <li><h6 class="dropdown-header">Account</h6></li>
+                             <li><hr class="dropdown-divider"></li>
+                             <li><a class="dropdown-item" href="../masterfiles/settings.html#profile"><i class="bi bi-person me-2"></i>Profile</a></li>
+                            <li><a class="dropdown-item" href="../masterfiles/settings.html#system"><i class="bi bi-gear me-2"></i>Settings</a></li>
+                             <li><hr class="dropdown-divider"></li>
+                             <li><a class="dropdown-item text-danger" href="#" id="logoutBtn"><i class="bi bi-box-arrow-right me-2"></i>Logout</a></li>
+                         </ul>
+                     </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container-fluid p-0">
+        <div class="row g-0">
+            <!-- Sidebar -->
+            <nav id="sidebarMenu" class="col-md-3 col-lg-2 d-md-block bg-white sidebar collapse shadow-sm px-2 sidebar-toggle-container" style="position: sticky; top: 56px; height: calc(99vh - 56px);">
+                <div class="d-flex flex-column h-100 pt-3 sidebar-scroll">
+                    <!-- Sidebar Toggle Button -->
+                    <button class="btn btn-sm btn-outline-secondary sidebar-toggle-btn" id="sidebarToggleBtn" title="Toggle sidebar">
+                        <i class="bi bi-chevron-right"></i>
+                    </button>
+                    
+                    <ul class="nav flex-column gap-2 px-2 mt-1">
+                        <li class="nav-item">
+                            <a class="nav-link" href="../csdl/dashboard.html" data-section="overview">
+                                <i class="bi bi-speedometer2 me-2"></i>
+                                <span class="link-text">Dashboard</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link active" href="../csdl/loan-management.html">
+                                <i class="bi bi-clipboard-data me-2"></i>
+                                <span class="link-text">Student Loans</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link" href="reports.html">
+                                <i class="bi bi-graph-up me-2"></i>
+                                <span class="link-text">Reports</span>
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link d-flex justify-content-between align-items-center" data-bs-toggle="collapse" href="#masterfilesMenu" role="button" aria-expanded="false" aria-controls="masterfilesMenu">
+                                <span>
+                                    <i class="bi bi-collection me-2"></i>
+                                    <span class="link-text">Masterfiles</span>
+                                </span>
+                                <i class="bi bi-caret-down-fill small"></i>
+                            </a>
+                            <div id="masterfilesMenu" class="collapse ps-1">
+                                <ul class="nav flex-column gap-1">
+                                    <li class="nav-item"><a class="nav-link" href="../masterfiles/employees.html"><i class="bi bi-person-badge me-2"></i><span class="link-text">Employees</span></a></li>
+                                    <li class="nav-item"><a class="nav-link" href="../masterfiles/students.html"><i class="bi bi-people me-2"></i><span class="link-text">Students</span></a></li>
+                                    <li class="nav-item"><a class="nav-link" href="../masterfiles/programs.html"><i class="bi bi-journal me-2"></i><span class="link-text">Programs</span></a></li>
+                                    <li class="nav-item"><a class="nav-link" href="../masterfiles/departments.html"><i class="bi bi-building me-2"></i><span class="link-text">Departments</span></a></li>
+                                    <li class="nav-item"><a class="nav-link" href="../masterfiles/campus.html"><i class="bi bi-geo-alt me-2"></i><span class="link-text">Campus</span></a></li>
+                                    <li class="nav-item"><a class="nav-link" href="../masterfiles/scholarships.html"><i class="bi bi-award me-2"></i><span class="link-text">Scholarships</span></a></li>
+                                    <li class="nav-item"><a class="nav-link" href="../masterfiles/school_years.html"><i class="bi bi-calendar3 me-2"></i><span class="link-text">School Years</span></a></li>
+									<li class="nav-item"><a class="nav-link" href="../masterfiles/year_levels.html"><i class="bi bi-layers me-2"></i><span class="link-text">Year Levels</span></a></li>
+                                    <li class="nav-item"><a class="nav-link" href="../masterfiles/settings.html"><i class="bi bi-gear me-2"></i><span class="link-text">Settings</span></a></li>
+
+                                </ul>
+                            </div>
+                        </li>
+                    </ul>
+                   
+                    <!-- Sidebar Profile -->
+                    <div class="border-top mt-auto pt-3 px-3">
+                        <div class="d-flex align-items-center sidebar-profile-container">
+                            <img id="sidebarProfileAvatar" src="https://ui-avatars.com/api/?name=Admin&background=03600f&color=fff&size=64" alt="User" class="rounded-circle me-2 sidebar-profile-avatar" style="width:40px;height:40px;object-fit:cover">
+                            <div class="sidebar-profile-text">
+                                <div id="sidebarProfileName" class="fw-semibold">Administrator</div>
+                                <small id="sidebarProfileRole" class="text-muted">CSDL Admin</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+
+            <!-- Main Content -->
+            <main id="mainContent" class="col-md-9 ms-sm-auto col-lg-10 px-md-4">
+                <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3">
+                    <div>
+                        <h1 class="h2 mb-0" id="pageTitle">Loan Applications Management</h1>
+                        <small class="text-muted">Manage and track all student loan applications</small>
+                    </div>
+                    <nav aria-label="breadcrumb">
+                        <ol class="breadcrumb mb-0">
+                            <li class="breadcrumb-item"><a href="../csdl/dashboard.html"><i class="bi bi-house me-1"></i>Dashboard</a></li>
+                            <li class="breadcrumb-item active" aria-current="page"><i class="bi bi-clipboard-check me-1"></i>Loan Applications</li>
+                        </ol>
+                    </nav>
+                </div>
+
+                <!-- Section Tabs -->
+                <ul class="nav nav-pills theme-green mb-4" role="tablist">
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link active btn-sm d-flex align-items-center justify-content-center" id="tab-applications" data-bs-toggle="tab" data-bs-target="#sectionApplications" type="button" role="tab" aria-controls="sectionApplications" aria-selected="true" style="font-size: 0.875rem; padding: 0.375rem 0.75rem;">
+                            <span class="d-none d-sm-inline">Applications</span>
+                            <span class="d-sm-none">Apps</span>
+                        </button>
+                    </li>
+                    <li class="nav-item" role="presentation">
+                        <button class="nav-link btn-sm d-flex align-items-center justify-content-center" id="tab-approvals" data-bs-toggle="tab" data-bs-target="#sectionApprovals" type="button" role="tab" aria-controls="sectionApprovals" aria-selected="false" style="font-size: 0.875rem; padding: 0.375rem 0.75rem;">
+                            <span class="d-none d-sm-inline">Approvals</span>
+                            <span class="d-sm-none">Approvals</span>
+                        </button>
+                    </li>
+                </ul>
+
+                <div class="tab-content">
+                <div class="tab-pane fade show active" id="sectionApplications" role="tabpanel" aria-labelledby="tab-applications">
+                <!-- Stats Cards -->
+                <div class="row mb-4 g-3">
+                    <div class="col-xl-3 col-lg-6 col-md-6 col-sm-12">
+                        <div class="card stat-card">
+                            <div class="card-body stat-body">
+                                <div>
+                                    <div class="stat-title">Total Applications</div>
+                                    <div class="stat-value" id="totalLoans">0</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xl-3 col-lg-6 col-md-6 col-sm-12">
+                        <div class="card stat-card">
+                            <div class="card-body stat-body">
+                                <div>
+                                    <div class="stat-title">Pending Review</div>
+                                    <div class="stat-value" id="pendingLoans">0</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xl-3 col-lg-6 col-md-6 col-sm-12">
+                        <div class="card stat-card">
+                            <div class="card-body stat-body">
+                                <div>
+                                    <div class="stat-title">Approved</div>
+                                    <div class="stat-value" id="approvedLoans">0</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xl-3 col-lg-6 col-md-6 col-sm-12">
+                        <div class="card stat-card">
+                            <div class="card-body stat-body">
+                                <div>
+                                    <div class="stat-title">Completed</div>
+                                    <div class="stat-value" id="completedLoans">0</div>
+                                </div>
+                                <div class="stat-icon"><i class="bi bi-flag-checkered"></i></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Filters Section -->
+               
+
+                <!-- Loan Applications Table -->
+                <div class="card">
+                    <div class="card-header bg-white table-toolbar">
+                        <div class="d-flex flex-wrap align-items-center gap-2 gap-md-3">
+                            <div class="d-flex align-items-center gap-2 me-2">
+                                <i class="bi bi-clipboard-data text-success"></i>
+                                <span class="fw-semibold d-none d-sm-inline">Loan Applications</span>
+                                <span class="fw-semibold d-sm-none">Applications</span>
+                                <span class="badge bg-success-subtle text-success border" id="totalCount">0 loans</span>
+                            </div>
+                            <select id="loanStatusFilter" class="form-select form-select-sm" style="width:140px; min-width:120px;">
+                                <option value="">All Statuses</option>
+                                <option value="1">Pending</option>
+                                <option value="2">Under Review</option>
+                                <option value="3">Approved</option>
+                                <option value="4">Declined</option>
+                            </select>
+                            <select id="loanStepFilter" class="form-select form-select-sm d-none d-md-block" style="width:180px">
+                                <option value="">All Steps</option>
+                                <option value="1">CSDL Verification</option>
+                                <option value="2">Assessment Review</option>
+                                <option value="3">Finance Review</option>
+                                <option value="4">COO Approval</option>
+                                <option value="5">Completed</option>
+                            </select>
+                            <input id="loanDateFilter" type="date" class="form-control form-control-sm d-none d-lg-block" style="width:140px">
+                            <input id="loansSearchInput" type="search" class="form-control form-control-sm" placeholder="Search..." style="width:180px; min-width:120px;">
+                            <div class="ms-auto d-flex align-items-center gap-2">
+                                <button class="btn btn-sm btn-success" id="exportLoansBtn">
+                                    <i class="bi bi-download"></i>
+                                    <span class="d-none d-sm-inline ms-1">Export</span>
+                                </button>
+                                <button class="btn btn-sm btn-outline-secondary" id="refreshDataBtn">
+                                    <i class="bi bi-arrow-clockwise"></i>
+                                    <span class="d-none d-sm-inline ms-1">Refresh</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-hover" id="loansTable">
+                                <thead>
+                                    <tr>
+                                        <th class="sortable" data-sort="loan_application_no">
+                                            <i class="bi bi-file-earmark-text me-1 text-success"></i>Application No
+                                        </th>
+                                        <th class="sortable" data-sort="student_last_name">Student</th>
+                                        <th>Guardian</th>
+                                        <th class="sortable" data-sort="loan_amount_can_pay">Amount Can Pay</th>
+                                        <th class="sortable" data-sort="loan_status_id">Status</th>
+                                        <th class="sortable" data-sort="loan_current_step_id">Current Step</th>
+                                        <th class="sortable" data-sort="loan_application_date">Application Date</th>
+                                        <th class="text-center" style="width: 80px;">
+                                            <i class="bi bi-gear me-1 text-success"></i>Actions
+                                        </th>
+                                    </tr>
+                                </thead>
+                                <tbody></tbody>
+                            </table>
+                        </div>
+                        <!-- Pagination Footer -->
+                        <div class="card-footer bg-white d-flex flex-column flex-md-row justify-content-between align-items-center py-3 pagination-footer border-top">
+                            <div class="d-flex align-items-center gap-2 mb-2 mb-md-0">
+                                <label class="form-label mb-0 text-muted small">Show:</label>
+                                <select id="loansPageSize" class="form-select form-select-sm" style="width:80px">
+                                    <option value="10">10</option>
+                                    <option value="25" selected>25</option>
+                                    <option value="50">50</option>
+                                    <option value="100">100</option>
+                                </select>
+                                <span class="text-muted small">entries per page</span>
+                            </div>
+                            <div class="d-flex align-items-center gap-2">
+                                <button class="btn btn-sm btn-outline-success" id="loansPrev">
+                                    <i class="bi bi-chevron-left me-1"></i>
+                                    Previous
+                                </button>
+                                <span class="text-muted small px-3" id="loansPageInfo">Page 1 of 1</span>
+                                <button class="btn btn-sm btn-outline-success" id="loansNext">
+                                    Next
+                                    <i class="bi bi-chevron-right ms-1"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                </div>
+
+                <!-- Loan Approvals Section -->
+                <div class="tab-pane fade" id="sectionApprovals" role="tabpanel" aria-labelledby="tab-approvals">
+                <div class="card">
+                    <div class="card-header bg-white table-toolbar">
+                        <div class="d-flex flex-wrap align-items-center gap-3">
+                            <div class="d-flex align-items-center gap-2 me-2">
+                                <span class="fw-semibold">Approvals</span>
+                                <span class="badge bg-success-subtle text-success border" id="totalApprovals">0 approvals</span>
+                            </div>
+                            <select id="filterStep" class="form-select form-select-sm" style="width:200px"></select>
+                            <select id="filterStatus" class="form-select form-select-sm" style="width:180px"></select>
+                            <input id="filterDate" type="date" class="form-control form-control-sm" style="width:170px">
+                            <input id="searchInput" type="search" class="form-control form-control-sm" placeholder="Search control no/student..." style="width:260px">
+                            <div class="ms-auto d-flex align-items-center gap-2">
+                                <button class="btn btn-sm btn-success" id="exportApprovalsBtn"><i class="bi bi-download me-1"></i>Export</button>
+                                <button class="btn btn-sm btn-outline-secondary" id="refreshApprovalsBtn"><i class="bi bi-arrow-clockwise me-1"></i>Refresh</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table table-hover" id="approvalsTable">
+                                <thead>
+                                    <tr>
+                                        <th>
+                                            <i class="bi bi-file-earmark-text me-1 text-success"></i>Control No
+                                        </th>
+                                        <th>Student</th>
+                                        <th>Step</th>
+                                        <th>Status</th>
+                                        <th>Processed By</th>
+                                        <th>Processed At</th>
+                                        <th class="text-center" style="width: 80px;">
+                                            <i class="bi bi-gear me-1 text-success"></i>Actions
+                                        </th>
+                                    </tr>
+                                </thead>
+                                <tbody></tbody>
+                            </table>
+                        </div>
+                        <!-- Pagination Footer -->
+                        <div class="card-footer bg-white d-flex flex-column flex-md-row justify-content-between align-items-center py-3 pagination-footer border-top">
+                            <div class="d-flex align-items-center gap-2 mb-2 mb-md-0">
+                                <label class="form-label mb-0 text-muted small">Show:</label>
+                                <select id="approvalsPageSize" class="form-select form-select-sm" style="width:80px">
+                                    <option value="2">2</option>
+                                    <option value="3">3</option>
+                                    <option value="5">5</option>
+                                    <option value="10">10</option>
+                                    <option value="25" selected>25</option>
+                                    <option value="50">50</option>
+                                    <option value="100">100</option>
+                                </select>
+                                <span class="text-muted small">entries per page</span>
+                            </div>
+                            <div class="d-flex align-items-center gap-2">
+                                <button class="btn btn-sm btn-outline-success" id="approvalsPrevPage">
+                                    <i class="bi bi-chevron-left me-1"></i>
+                                    Previous
+                                </button>
+                                <span class="text-muted small px-3" id="approvalsPageInfo">Page 1 of 1</span>
+                                <button class="btn btn-sm btn-outline-success" id="approvalsNextPage">
+                                    Next
+                                    <i class="bi bi-chevron-right ms-1"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                </div>
+                </div>
+            </main>
+        </div>
+         </div>
+
+     <!-- Mobile Sidebar Overlay -->
+     <div class="mobile-sidebar-overlay" id="mobileSidebarOverlay"></div>
+
+     <!-- Loan Details Modal -->
+    <div class="modal fade" id="loanDetailsModal" tabindex="-1" data-bs-backdrop="static" data-bs-keyboard="false">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content">
+                <div class="modal-header bg-success text-white">
+                    <h5 class="modal-title">
+                        <i class="fas fa-file-alt me-2"></i>Loan Application Details
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body" id="loanDetailsContent">
+                    <!-- Content will be loaded dynamically -->
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                                         <button type="button" class="btn btn-primary" id="processLoanBtn">Process Loan</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Document Preview Modal -->
+    <div class="modal fade" id="documentModal" tabindex="-1" data-bs-backdrop="static" data-bs-keyboard="false">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header bg-success text-white">
+                    <h5 class="modal-title">
+                        <i class="fas fa-file-image me-2"></i>Document Preview
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body text-center">
+                    <img id="documentImage" src="" alt="Document" class="img-fluid" style="max-height: 500px;">
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button id="downloadLink" type="button" class="btn btn-success" data-doc-id="" data-verify="1">
+                        <i class="bi bi-check2-circle me-1"></i>Verify
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.all.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/simple-datatables@latest/dist/umd/simple-datatables.min.js"></script>
+    
+    <!-- Session Timeout Manager -->
+    <script type="module" src="../../js/auth/sessionManager.js"></script>
+    <!-- Loan Management JavaScript -->
+    <script type="module" src="../../js/csdl/loan-management.js"></script>
+    <!-- Loan Approvals JavaScript -->
+    <script type="module" src="../../js/csdl/loan-approvals.js"></script>
+
+    <!-- Approvals Modal -->
+    <div class="modal fade" id="approvalModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Process Approval</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="mb-3">
+                        <label class="form-label">Status</label>
+                        <select id="modalStatus" class="form-select"></select>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Amount Approved</label>
+                        <input id="modalAmount" type="number" step="0.01" class="form-control" placeholder="Optional">
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Remarks</label>
+                        <textarea id="modalRemarks" class="form-control" rows="3" placeholder="Optional"></textarea>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-success" id="modalSaveBtn">Save</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

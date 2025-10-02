@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Masterfiles - System Settings</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css" rel="stylesheet">
+    <link href="../../assets/css/app.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+    <nav class="navbar navbar-expand-lg navbar-dark bg-success shadow-sm sticky-top">
+        <div class="container-fluid">
+            <a class="navbar-brand fw-bold d-flex align-items-center" href="../csdl/dashboard.html">
+                <img src="../../assets/images/i.png" alt="CSDL Logo" class="me-2" style="width: 40px; height: 40px; object-fit: contain;">
+                <span>Student Loan Application</span>
+            </a>
+        </div>
+    </nav>
+
+    <div class="container-fluid">
+        <div class="row">
+            <nav id="sidebarMenu" class="col-md-3 col-lg-2 d-md-block bg-white sidebar collapse shadow-sm px-2 sidebar-toggle-container" style="position: sticky; top: 56px; height: calc(99vh - 56px);">
+                <div class="d-flex flex-column h-100 pt-3 sidebar-scroll">
+                    <ul class="nav flex-column gap-2 px-2 mt-1">
+                        <li class="nav-item"><a class="nav-link" href="../csdl/dashboard.html"><i class="bi bi-speedometer2 me-2"></i><span class="link-text">Dashboard</span></a></li>
+                        <li class="nav-item"><a class="nav-link" href="../csdl/loan-management.html"><i class="bi bi-clipboard-data me-2"></i><span class="link-text">Student Loans</span></a></li>
+                        <li class="nav-item"><a class="nav-link d-flex justify-content-between align-items-center" data-bs-toggle="collapse" href="#masterfilesMenu"><span><i class="bi bi-collection me-2"></i><span class="link-text">Masterfiles</span></span><i class="bi bi-caret-down-fill small"></i></a>
+                            <div id="masterfilesMenu" class="collapse show ps-1">
+                                <ul class="nav flex-column gap-1">
+                                    <li class="nav-item"><a class="nav-link" href="employees.html"><i class="bi bi-person-badge me-2"></i><span class="link-text">Users</span></a></li>
+                                    <li class="nav-item"><a class="nav-link" href="students.html"><i class="bi bi-people me-2"></i><span class="link-text">Students</span></a></li>
+                                    <li class="nav-item"><a class="nav-link" href="programs.html"><i class="bi bi-journal me-2"></i><span class="link-text">Programs</span></a></li>
+                                    <li class="nav-item"><a class="nav-link" href="departments.html"><i class="bi bi-building me-2"></i><span class="link-text">Departments</span></a></li>
+                                    <li class="nav-item"><a class="nav-link" href="campus.html"><i class="bi bi-geo-alt me-2"></i><span class="link-text">Campus</span></a></li>
+                                    <li class="nav-item"><a class="nav-link" href="scholarships.html"><i class="bi bi-award me-2"></i><span class="link-text">Scholarships</span></a></li>
+                                    <li class="nav-item"><a class="nav-link" href="school_years.html"><i class="bi bi-calendar3 me-2"></i><span class="link-text">School Years</span></a></li>
+                                    <li class="nav-item"><a class="nav-link" href="year_levels.html"><i class="bi bi-layers me-2"></i><span class="link-text">Year Levels</span></a></li>
+                                    <li class="nav-item"><a class="nav-link active" href="system_settings.html"><i class="bi bi-sliders me-2"></i><span class="link-text">System Settings</span></a></li>
+                                </ul>
+                            </div>
+                        </li>
+                    </ul>
+                    <div class="border-top mt-auto pt-3 px-3">
+                        <div class="sidebar-profile-container d-flex align-items-center">
+                            <img id="sidebarProfileAvatar" src="https://ui-avatars.com/api/?name=Admin&background=03600f&color=fff&size=64" class="sidebar-profile-avatar rounded-circle me-2">
+                            <div class="sidebar-profile-text"><div id="sidebarProfileName" class="fw-semibold">Administrator</div><small id="sidebarProfileRole" class="text-muted">CSDL Admin</small></div>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+
+            <main id="mainContent" class="col-md-9 ms-sm-auto col-lg-10 px-md-4">
+                <div class="d-flex justify-content-between align-items-center pt-3 pb-2 mb-3 border-bottom">
+                    <div>
+                        <h1 class="h2 mb-0"><i class="bi bi-sliders text-success me-2"></i>System Settings</h1>
+                        <small class="text-muted">Manage system configuration</small>
+                    </div>
+                </div>
+
+                <div class="card shadow-sm">
+                    <div class="card-body">
+                        <div class="table-responsive">
+                            <table class="table align-middle">
+                                <thead>
+                                    <tr><th>Key</th><th style="width:45%">Value</th><th>Description</th><th class="text-center" style="width: 80px;">Save</th></tr>
+                                </thead>
+                                <tbody id="settingsTbody"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <!-- Session Timeout Manager -->
+    <script type="module" src="../../js/auth/sessionManager.js"></script>
+    <script type="module" src="../../js/masterfiles/system_settings.js"></script>
+</body>
+</html>
+
+

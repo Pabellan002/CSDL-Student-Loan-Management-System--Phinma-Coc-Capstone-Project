@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Balances - CSDL Student Loan</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css" rel="stylesheet">
+    <!-- DataTables CSS -->
+    <link href="https://cdn.datatables.net/1.13.7/css/dataTables.bootstrap5.min.css" rel="stylesheet">
+    <link href="https://cdn.datatables.net/responsive/2.5.0/css/responsive.bootstrap5.min.css" rel="stylesheet">
+    <link href="https://cdn.datatables.net/buttons/2.4.2/css/buttons.bootstrap5.min.css" rel="stylesheet">
+    <link href="../../assets/css/app.css" rel="stylesheet">
+    <link href="../../assets/css/balances.css" rel="stylesheet">
+    <link href="../../assets/css/student-balances.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+    <!-- Header -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-success shadow-sm sticky-top">
+        <div class="container-fluid">
+            <!-- Brand -->
+            <a class="navbar-brand fw-bold d-flex align-items-center" href="#">
+                <img src="../../assets/images/i.png" alt="CSDL Logo" class="me-2" style="width: 40px; height: 40px; object-fit: contain;">
+                <span>Student Loan Application</span>
+            </a>
+
+            <!-- Mobile Sidebar Toggle -->
+            <button class="navbar-toggler btn btn-outline-light border-0 d-lg-none" type="button" aria-label="Toggle sidebar">
+                <i class="bi bi-list"></i>
+            </button>
+
+            <!-- Navbar Items -->
+            <div class="navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav align-items-center d-none d-lg-flex ms-auto">
+                    <!-- Notifications -->
+                    <li class="nav-item dropdown me-3">
+                        <a class="nav-link position-relative" href="#" role="button" data-bs-toggle="dropdown">
+                            <i class="bi bi-bell fs-5"></i>
+                            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" id="notificationCount" style="display:none">0</span>
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end shadow-sm" style="width: 280px; min-width:260px;">
+                            <li><h6 class="dropdown-header">Notifications</h6></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <div id="notificationsList"><li><span class="dropdown-item text-muted">No notifications</span></li></div>
+                            <li><hr class="dropdown-divider"></li>
+                            <li>
+                                <div class="d-flex justify-content-between px-3 pb-2">
+                                    <a class="dropdown-item text-center" href="#">View all</a>
+                                    <button class="btn btn-sm btn-link" id="markAllReadBtn">Mark all read</button>
+                                </div>
+                            </li>
+                        </ul>
+                    </li>
+
+                    <!-- Profile Dropdown -->
+                    <li class="nav-item dropdown">
+                        <a class="nav-link d-flex align-items-center" href="#" role="button" data-bs-toggle="dropdown">
+                            <div class="bg-white rounded-circle d-flex align-items-center justify-content-center me-2" style="width: 32px; height: 32px;">
+                                <img id="headerUserAvatarImg" src="https://ui-avatars.com/api/?name=Student&background=198754&color=fff&size=32" alt="User" class="rounded-circle" style="width:28px;height:28px;object-fit:cover">
+                            </div>
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end shadow-sm" style="width: 280px; min-width:260px;">
+                            <li><h6 class="dropdown-header">Account</h6></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="settings.html"><i class="bi bi-person me-2"></i>Profile</a></li>
+                            <li><a class="dropdown-item" href="settings.html"><i class="bi bi-gear me-2"></i>Change Password</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item text-danger" href="#" id="logoutBtn"><i class="bi bi-box-arrow-right me-2"></i>Logout</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Sidebar Overlay -->
+    <div class="mobile-sidebar-overlay" id="mobileSidebarOverlay"></div>
+
+    <div class="container-fluid p-0">
+        <div class="row g-0">
+            <!-- Sidebar -->
+            <nav id="sidebarMenu" class="col-12 col-md-3 col-lg-2 d-block bg-white sidebar shadow-sm px-2 sidebar-toggle-container" style="position: sticky; top: 56px; height: calc(99vh - 56px);">
+				<div class="d-flex flex-column h-100 pt-3 sidebar-scroll">
+					<!-- Sidebar Toggle Button -->
+					<button class="btn btn-sm btn-outline-secondary sidebar-toggle-btn" id="sidebarToggleBtn" title="Toggle sidebar">
+						<i class="bi bi-chevron-right"></i>
+					</button>
+					
+					<ul class="nav flex-column gap-2 px-2 mt-1">
+						<li class="nav-item"><a class="nav-link" href="dashboard.html"><i class="bi bi-speedometer2 me-2"></i><span class="link-text">Dashboard</span></a></li>
+						<li class="nav-item"><a class="nav-link active" href="balances.html"><i class="bi bi-wallet2 me-2"></i><span class="link-text">Balances</span></a></li>
+						<li class="nav-item"><a class="nav-link" href="loans.html"><i class="bi bi-file-earmark-text me-2"></i><span class="link-text">Loans</span></a></li>
+						<li class="nav-item"><a class="nav-link" href="loan-form.html"><i class="bi bi-plus-circle me-2"></i><span class="link-text">Loan Application</span></a></li>
+						<li class="nav-item"><a class="nav-link" href="settings.html"><i class="bi bi-gear me-2"></i><span class="link-text">Settings</span></a></li>
+						
+					</ul>
+					<div class="border-top mt-auto pt-3 px-3">
+						<div class="d-flex align-items-center sidebar-profile-container">
+							<img id="sidebarProfileAvatar" src="https://ui-avatars.com/api/?name=Student&background=198754&color=fff&size=64" alt="User" class="rounded-circle me-2 sidebar-profile-avatar" style="width:40px;height:40px;object-fit:cover">
+							<div class="sidebar-profile-text">
+								<div id="sidebarProfileName" class="fw-semibold">Student</div>
+								<small id="sidebarProfileRole" class="text-muted">Student</small>
+							</div>
+						</div>
+					</div>
+				</div>
+			</nav>
+
+            <!-- Main Content -->
+            <main id="mainContent" class="col-md-9 ms-sm-auto col-lg-10 px-md-4">
+                <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3">
+                    <div>
+                        <h1 class="h2 mb-0">Balances</h1>
+                        <small class="text-muted">Track your balances and payment history</small>
+                    </div>
+                    <nav aria-label="breadcrumb">
+                        <ol class="breadcrumb mb-0">
+                            <li class="breadcrumb-item"><a href="dashboard.html">Dashboard</a></li>
+                            <li class="breadcrumb-item active" aria-current="page">Balances</li>
+                        </ol>
+                    </nav>
+                </div>
+
+                <!-- Balance Overview Cards -->
+                <div class="row g-4 mb-4 balance-overview-cards">
+                    <div class="col-md-6 col-lg-3">
+                        <div class="card shadow h-100">
+                            <div class="card-body text-center p-4">
+                                <div class="text-success mb-2 card-title">Current Balance</div>
+                                <div class="text-success card-value" id="currentBalance">₱2,000.00</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-3">
+                        <div class="card shadow h-100">
+                            <div class="card-body text-center p-4">
+                                <div class="text-success mb-2 card-title">Total Loan Amount</div>
+                                <div class="text-success card-value" id="totalBalance">₱10,000.00</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-3">
+                        <div class="card shadow h-100">
+                            <div class="card-body text-center p-4">
+                                <div class="text-success mb-2 card-title">Remaining Balance</div>
+                                <div class="text-success card-value" id="remainingBalance">₱2,000.00</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-3">
+                        <div class="card shadow h-100">
+                            <div class="card-body text-center p-4">
+                                <div class="text-success mb-2 card-title">Outstanding Loans</div>
+                                <div class="text-success card-value" id="outstandingLoans">2</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Balance Details -->
+                <div class="row g-4">
+                    <!-- Current Balance Details -->
+                    <div class="col-12">
+                        <div class="card shadow-sm">
+                            <div class="card-header bg-white py-3">
+                                <div class="d-flex align-items-center gap-2">
+                                    <i class="bi bi-table text-success fs-5"></i>
+                                    <h5 class="mb-0 fw-semibold">Balance Details</h5>
+                                    <span class="badge bg-success-subtle text-success" id="totalCount">0 balances</span>
+                                </div>
+                            </div>
+                            <div class="card-body p-0">
+                                <div class="table-responsive">
+                                    <table class="table table-hover mb-0" id="balanceTable">
+                                        <thead class="table-light">
+                                            <tr>
+                                                <th class="border-0 text-nowrap sortable" data-sort="sy_code">
+                                                    <i class="bi bi-calendar3 me-1 text-success"></i>
+                                                    School Year
+                                                </th>
+                                                <th class="border-0 text-nowrap sortable text-end" data-sort="balance_total_balance">
+                                                    <i class="bi bi-currency-dollar me-1 text-success"></i>
+                                                    Total Balance
+                                                </th>
+                                                <th class="border-0 text-nowrap sortable text-end" data-sort="balance_remaining_balance">
+                                                    <i class="bi bi-wallet2 me-1 text-success"></i>
+                                                    Remaining Balance
+                                                </th>
+                                                <th class="border-0 text-nowrap sortable text-end" data-sort="balance_previous_balance">
+                                                    <i class="bi bi-arrow-left me-1 text-success"></i>
+                                                    Previous Balance
+                                                </th>
+                                                <th class="border-0 text-nowrap sortable text-end" data-sort="balance_current_balance">
+                                                    <i class="bi bi-arrow-right me-1 text-success"></i>
+                                                    Current Balance
+                                                </th>
+                                                <th class="border-0 text-nowrap text-center">
+                                                    Advise to Pay
+                                                </th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="balanceTableBody"></tbody>
+                                    </table>
+                                </div>
+                                <!-- Pagination -->
+                                <div class="card-footer bg-white d-flex flex-column flex-md-row justify-content-between align-items-center py-3 pagination-footer border-top">
+                                    <div class="d-flex align-items-center gap-2 mb-2 mb-md-0">
+                                        <label class="form-label mb-0 text-muted small">Show:</label>
+                                        <select id="balancePageSize" class="form-select form-select-sm" style="width:80px">
+                                            <option value="10">10</option>
+                                            <option value="25" selected>25</option>
+                                            <option value="50">50</option>
+                                            <option value="100">100</option>
+                                        </select>
+                                        <span class="text-muted small">entries per page</span>
+                                    </div>
+                                    <div class="d-flex align-items-center gap-2">
+                                        <button class="btn btn-sm btn-outline-success" id="balancePrevPage">
+                                            <i class="bi bi-chevron-left me-1"></i>
+                                            Previous
+                                        </button>
+                                        <span class="text-muted small px-3" id="balancePageInfo">Page 1 of 1</span>
+                                        <button class="btn btn-sm btn-outline-success" id="balanceNextPage">
+                                            Next
+                                            <i class="bi bi-chevron-right ms-1"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Balance Details Modal -->
+    <div class="modal fade" id="balanceDetailsModal" tabindex="-1" aria-labelledby="balanceDetailsModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-scrollable">
+            <div class="modal-content">
+                <div class="modal-header bg-success text-white border-0">
+                    <h5 class="modal-title fw-bold" id="balanceDetailsModalLabel">
+                        <i class="bi bi-wallet2 me-2"></i>Balance Details
+                    </h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div id="balanceDetailsContent">
+                        <!-- Balance details will be populated here -->
+                    </div>
+                </div>
+                <div class="modal-footer border-0 bg-light">
+                    <button type="button" class="btn btn-secondary px-4" data-bs-dismiss="modal">
+                        <i class="bi bi-x-lg me-2"></i>Close
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- jQuery (required for DataTables) - MUST be loaded first -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <!-- Bootstrap 5 JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Axios -->
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <!-- SweetAlert2 -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <!-- DataTables JS -->
+    <script src="https://cdn.datatables.net/1.13.7/js/jquery.dataTables.min.js"></script>
+    <script src="https://cdn.datatables.net/1.13.7/js/dataTables.bootstrap5.min.js"></script>
+    <script src="https://cdn.datatables.net/responsive/2.5.0/js/dataTables.responsive.min.js"></script>
+    <script src="https://cdn.datatables.net/responsive/2.5.0/js/responsive.bootstrap5.min.js"></script>
+    <script src="https://cdn.datatables.net/buttons/2.4.2/js/dataTables.buttons.min.js"></script>
+    <script src="https://cdn.datatables.net/buttons/2.4.2/js/buttons.bootstrap5.min.js"></script>
+    <script src="https://cdn.datatables.net/buttons/2.4.2/js/buttons.html5.min.js"></script>
+    <script src="https://cdn.datatables.net/buttons/2.4.2/js/buttons.print.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+    
+    <!-- Session Checker (must be loaded first) -->
+    <script type="module" src="../../js/auth/sessionChecker.js"></script>
+    
+    <!-- Session Timeout Manager -->
+    <script type="module" src="../../js/auth/sessionManager.js"></script>
+    
+    <!-- Custom JS -->
+    <script type="module" src="../../js/student/balances.js"></script>
+</body>
+</html>

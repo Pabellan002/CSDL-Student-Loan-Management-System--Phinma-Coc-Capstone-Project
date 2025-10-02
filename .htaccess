@@ -1,0 +1,10 @@
+SetEnv VAPID_PUBLIC_KEY "BEg-PkEKwR24VBlfecJTT67LP053rBqbYQE_43AZ7JoR442HwZhpz9c-dz6EjYi10GwyZ08xxN2iA90PG3hTFIo"
+SetEnv VAPID_PRIVATE_KEY "AxboZriKOP2qKa35dnls0MNOEzfoonANh2Dg2u8kkSY"
+SetEnv SMTP_HOST smtp.gmail.com
+SetEnv SMTP_PORT 587
+SetEnv SMTP_USERNAME pabellanromeo1@gmail.com
+SetEnv SMTP_PASSWORD bvkbjcngvarhfgkf
+SetEnv SMTP_FROM pabellanromeo1@gmail.com
+SetEnv SMTP_FROM_NAME "Student Loan Application System"
+
+

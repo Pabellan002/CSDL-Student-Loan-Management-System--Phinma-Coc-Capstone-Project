@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Finance - Balances</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/choices.js/public/assets/styles/choices.min.css" rel="stylesheet">
+    <link href="../../assets/css/app.css" rel="stylesheet">
+    <link href="../../assets/css/finance-dashboard.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+    <nav class="navbar navbar-expand-lg navbar-dark bg-success shadow-sm sticky-top">
+        <div class="container-fluid">
+            <a class="navbar-brand fw-bold d-flex align-items-center" href="#">
+                <img src="../../assets/images/i.png" alt="CSDL Logo" class="me-2" style="width: 40px; height: 40px; object-fit: contain;">
+                <span>Student Loan Application</span>
+            </a>
+            <button class="navbar-toggler btn btn-outline-light border-0 d-lg-none" type="button" aria-label="Toggle navigation">
+                <i class="bi bi-list"></i>
+            </button>
+            <div class="navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav align-items-center d-none d-lg-flex ms-auto">
+                    <li class="nav-item dropdown me-3">
+                        <a class="nav-link position-relative" href="#" role="button" data-bs-toggle="dropdown">
+                            <i class="bi bi-bell fs-5"></i>
+                            <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger" id="notificationCount" style="display:none">0</span>
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end shadow-sm" style="width: 280px; min-width:260px;">
+                            <li><h6 class="dropdown-header">Notifications</h6></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <div id="notificationsList"><li><span class="dropdown-item text-muted">No notifications</span></li></div>
+                            <li><hr class="dropdown-divider"></li>
+                            <li>
+                                <div class="d-flex justify-content-between px-3 pb-2">
+                                    <a class="dropdown-item text-center" href="#">View all</a>
+                                    <button class="btn btn-sm btn-link" id="markAllReadBtn">Mark all read</button>
+                                </div>
+                            </li>
+                        </ul>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link d-flex align-items-center" href="#" role="button" data-bs-toggle="dropdown">
+                            <div class="bg-white rounded-circle d-flex align-items-center justify-content-center me-2" style="width: 32px; height: 32px;">
+                                <img id="headerUserAvatarImg" src="https://ui-avatars.com/api/?name=Finance&background=198754&color=fff&size=32" alt="User" class="rounded-circle" style="width:28px;height:28px;object-fit:cover">
+                            </div>
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-end shadow-sm" style="width: 260px; min-width:240px;">
+                            <li><h6 class="dropdown-header">Account</h6></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item" href="settings.html#profile"><i class="bi bi-person me-2"></i>Profile</a></li>
+                            <li><a class="dropdown-item" href="settings.html#change-password"><i class="bi bi-gear me-2"></i>Change Password</a></li>
+                            <li><hr class="dropdown-divider"></li>
+                            <li><a class="dropdown-item text-danger" href="#" id="logoutBtn"><i class="bi bi-box-arrow-right me-2"></i>Logout</a></li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container-fluid p-0">
+        <div class="row g-0">
+            <nav id="sidebarMenu" class="col-md-3 col-lg-2 d-md-block bg-white sidebar collapse shadow-sm px-2 sidebar-toggle-container" style="position: sticky; top: 56px; height: calc(99vh - 56px);">
+                <div class="d-flex flex-column h-100 pt-3 sidebar-scroll">
+                    <button class="btn btn-sm btn-outline-secondary sidebar-toggle-btn" id="sidebarToggleBtn" title="Toggle sidebar">
+                        <i class="bi bi-chevron-right"></i>
+                    </button>
+                    <ul class="nav flex-column gap-2 px-2 mt-1">
+                        <li class="nav-item"><a class="nav-link" href="dashboard.html"><i class="bi bi-speedometer2 me-2"></i><span class="link-text">Dashboard</span></a></li>
+                        <li class="nav-item"><a class="nav-link active" href="balances.html"><i class="bi bi-cash-coin me-2"></i><span class="link-text">Balances</span></a></li>
+                        <li class="nav-item"><a class="nav-link" href="student-loans.html"><i class="bi bi-clipboard-data me-2"></i><span class="link-text">Student Loans</span></a></li>
+                        <li class="nav-item"><a class="nav-link" href="settings.html"><i class="bi bi-gear me-2"></i><span class="link-text">Settings</span></a></li>
+                    </ul>
+                    <div class="border-top mt-auto pt-3 px-3">
+                        <div class="d-flex align-items-center sidebar-profile-container">
+                            <img id="sidebarProfileAvatar" src="https://ui-avatars.com/api/?name=Finance&background=198754&color=fff&size=64" class="sidebar-profile-avatar rounded-circle me-2" style="width:40px;height:40px;object-fit:cover">
+                            <div class="sidebar-profile-text">
+                                <div id="sidebarProfileName" class="fw-semibold">Finance</div>
+                                <small id="sidebarProfileRole" class="text-muted">Finance</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+
+            <main id="mainContent" class="col-md-9 ms-sm-auto col-lg-10 px-md-4">
+                <div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3">
+                    <div>
+                        <h1 class="h2 mb-0">Balances</h1>
+                        <small class="text-muted">Manage student financial balances</small>
+                    </div>
+                    <nav aria-label="breadcrumb">
+                        <ol class="breadcrumb mb-0">
+                            <li class="breadcrumb-item"><a href="dashboard.html"><i class="bi bi-house me-1"></i>Dashboard</a></li>
+                            <li class="breadcrumb-item active" aria-current="page"><i class="bi bi-cash-coin me-1"></i>Balances</li>
+                        </ol>
+                    </nav>
+                </div>
+
+                <div class="row mb-4 g-3">
+                    <div class="col-xl-2 col-md-4 col-sm-6">
+                        <div class="card stat-card"><div class="card-body stat-body text-center"><div><div class="stat-title">Total Student Balances</div><div class="stat-value" id="balTotal">0</div></div></div></div>
+                    </div>
+                    <div class="col-xl-2 col-md-4 col-sm-6">
+                        <div class="card stat-card"><div class="card-body stat-body text-center"><div><div class="stat-title">Students w/ Balance (1ST)</div><div class="stat-value" id="balStudWithBal1st">0</div></div></div></div>
+                    </div>
+                    <div class="col-xl-2 col-md-4 col-sm-6">
+                        <div class="card stat-card"><div class="card-body stat-body text-center"><div><div class="stat-title">Students w/ Balance (2ND)</div><div class="stat-value" id="balStudWithBal2nd">0</div></div></div></div>
+                    </div>
+                </div>
+
+                <div class="card shadow-sm">
+                    <div class="card-header bg-white py-3">
+                        <div class="d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center gap-3">
+                            <div class="d-flex align-items-center gap-2">
+                                <i class="bi bi-table text-success fs-5"></i>
+                                <h5 class="mb-0 fw-semibold">Balances Directory</h5>
+                                <span class="badge bg-success-subtle text-success" id="totalCount">0 balances</span>
+                            </div>
+                            <div class="d-flex align-items-center gap-2">
+                                <button class="btn btn-outline-secondary btn-sm" id="balRefreshBtn"><i class="bi bi-arrow-clockwise me-1"></i>Refresh</button>
+                                <button class="btn btn-success btn-sm" id="btnAddBal"><i class="bi bi-plus-lg me-1"></i>Add Balance</button>
+                                <button class="btn btn-outline-success btn-sm" id="btnImportExport"><i class="bi bi-arrow-left-right me-1"></i>Import / Export</button>
+                                <input type="file" id="balImportInput" accept=".csv" style="display:none" />
+                            </div>
+                        </div>
+                        <div class="d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center gap-3 mt-3">
+                            <div class="d-flex flex-wrap align-items-center gap-2">
+                                <div class="d-flex align-items-center me-2">
+                                    <select id="balSyFilter" class="form-select form-select-sm" style="width:140px">
+                                        <option value="all">All SY</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="d-flex align-items-center gap-2">
+                                <div class="position-relative">
+                                    <i class="bi bi-search position-absolute top-50 start-0 translate-middle-y ms-2 text-muted"></i>
+                                    <input id="balSearch" type="search" class="form-control form-control-sm ps-4" placeholder="Search balances..." style="width:200px;">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-body p-0">
+                        <div class="table-responsive">
+                            <table class="table table-hover mb-0" id="balTable">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th class="border-0 text-nowrap sortable" data-sort="student_name">Student</th>
+                                        <th class="border-0 text-nowrap sortable" data-sort="school_id">School ID</th>
+                                        <th class="border-0 text-nowrap sortable" data-sort="sy_code">School Year</th>
+                                        <th class="border-0 text-nowrap sortable" data-sort="semester_name">Semester</th>
+                                        <th class="border-0 text-nowrap sortable" data-sort="balance_as_of_date">As of</th>
+                                        <th class="border-0 text-nowrap sortable" data-sort="balance_total_balance">Total</th>
+                                        <th class="border-0 text-nowrap sortable" data-sort="balance_current_balance">Current</th>
+                                        <th class="border-0 text-nowrap sortable" data-sort="balance_remaining_balance">Remaining</th>
+                                        <th class="border-0 text-nowrap sortable" data-sort="balance_advice_to_pay">Advice to Pay</th>
+                                        <th class="border-0 text-nowrap text-center" style="width: 100px;">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody></tbody>
+                            </table>
+                        </div>
+                        <div class="card-footer bg-white d-flex flex-column flex-md-row justify-content-between align-items-center py-3 pagination-footer border-top">
+                            <div class="d-flex align-items-center gap-2 mb-2 mb-md-0">
+                                <label class="form-label mb-0 text-muted small">Show:</label>
+                                <select id="balPageSize" class="form-select form-select-sm" style="width:80px">
+                                    <option value="10">10</option>
+                                    <option value="25" selected>25</option>
+                                    <option value="50">50</option>
+                                    <option value="100">100</option>
+                                </select>
+                                <span class="text-muted small">entries per page</span>
+                            </div>
+                            <div class="d-flex align-items-center gap-2">
+                                <button class="btn btn-sm btn-outline-success" id="balPrev"><i class="bi bi-chevron-left me-1"></i>Previous</button>
+                                <span class="text-muted small px-3" id="balPageInfo">Page 1 of 1</span>
+                                <button class="btn btn-sm btn-outline-success" id="balNext">Next<i class="bi bi-chevron-right ms-1"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <div class="mobile-sidebar-overlay" id="mobileSidebarOverlay"></div>
+
+    <div class="modal fade" id="balModal" tabindex="-1" data-bs-backdrop="static" data-bs-keyboard="false">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content border-0 shadow">
+                <div class="modal-header bg-success text-white border-0">
+                    <h5 class="modal-title d-flex align-items-center" id="balModalTitle"><i class="bi bi-plus-circle me-2"></i>Add Balance</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <form class="row g-3">
+                        <input type="hidden" id="balance_id">
+                        <!-- Row 1: Student / School Year -->
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">Student</label>
+                            <select id="balance_student_id" class="form-select form-select-lg" required>
+                                <option value="">Select student...</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label fw-semibold">School Year</label>
+                            <select id="balance_sy_id" class="form-select form-select-lg" required>
+                                <option value="">Select school year...</option>
+                            </select>
+                        </div>
+
+                        <!-- Row 2: As of / Previous / Current / Total -->
+                        <div class="col-md-3">
+                            <label class="form-label fw-semibold">As of Date</label>
+                            <input id="balance_as_of_date" type="date" class="form-control form-control-lg" required>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label fw-semibold">Previous Balance</label>
+                            <input id="balance_previous_balance" type="number" step="0.01" class="form-control form-control-lg" placeholder="0.00">
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label fw-semibold">Current Balance</label>
+                            <input id="balance_current_balance" type="number" step="0.01" class="form-control form-control-lg" placeholder="0.00">
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label fw-semibold">Total Balance</label>
+                            <input id="balance_total_balance" type="number" step="0.01" class="form-control form-control-lg" placeholder="0.00" readonly>
+                        </div>
+
+                        <!-- Row 3: Remaining / P1 / Advice / City Scholar / City Balance -->
+                        <div class="col-md-3">
+                            <label class="form-label fw-semibold">Remaining Balance</label>
+                            <input id="balance_remaining_balance" type="number" step="0.01" class="form-control form-control-lg" placeholder="0.00">
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label fw-semibold">P1 Balance</label>
+                            <input id="balance_p1_balance" type="number" step="0.01" class="form-control form-control-lg" placeholder="0.00">
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label fw-semibold">Advice to Pay</label>
+                            <input id="balance_advice_to_pay" type="number" step="0.01" class="form-control form-control-lg" placeholder="0.00" readonly>
+                        </div>
+                        <div class="col-md-2 d-flex align-items-end">
+                            <div class="form-check mb-0">
+                                <input class="form-check-input" type="checkbox" id="balance_is_city_scholar">
+                                <label class="form-check-label ms-1" for="balance_is_city_scholar" style="white-space: nowrap;">City Scholar</label>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label fw-semibold">City Balance</label>
+                            <input id="balance_city_balance" type="number" step="0.01" class="form-control form-control-lg" placeholder="0.00" disabled>
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer border-0 bg-light">
+                    <button type="button" class="btn btn-secondary px-4 me-2" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" id="saveBalBtn" class="btn btn-success px-4">Save Balance</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="balViewModal" tabindex="-1" data-bs-backdrop="true" data-bs-keyboard="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content border-0 shadow">
+                <div class="modal-header bg-success text-white border-0">
+                    <h5 class="modal-title d-flex align-items-center">Balance Details</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body p-4">
+                    <div class="row g-3">
+                        <div class="col-lg-6">
+                            <div class="card border-0 shadow-sm h-100">
+                                <div class="card-header bg-white py-2"><h6 class="mb-0 text-success">General</h6></div>
+                                <div class="card-body">
+                                    <div class="mb-2"><small class="text-muted d-block">Student</small><p class="mb-0" id="viewBalStudent">-</p></div>
+                                    <div class="row g-2">
+                                        <div class="col-6"><small class="text-muted d-block">School Year</small><p class="mb-0" id="viewBalSy">-</p></div>
+                                        <div class="col-6"><small class="text-muted d-block">Semester</small><p class="mb-0" id="viewBalSem">-</p></div>
+                                    </div>
+                                    <div class="mt-2"><small class="text-muted d-block">As of Date</small><p class="mb-0" id="viewBalAsOf">-</p></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-lg-6">
+                            <div class="card border-0 shadow-sm h-100">
+                                <div class="card-header bg-white py-2"><h6 class="mb-0 text-success">Balances</h6></div>
+                                <div class="card-body">
+                                    <div class="row g-2">
+                                        <div class="col-6"><small class="text-muted d-block">Total Balance</small><p class="mb-0 fw-semibold" id="viewBalTotal">-</p></div>
+                                        <div class="col-6"><small class="text-muted d-block">Current Balance</small><p class="mb-0" id="viewBalCurrent">-</p></div>
+                                        <div class="col-6"><small class="text-muted d-block">Remaining Balance</small><p class="mb-0" id="viewBalRemaining">-</p></div>
+                                        <div class="col-6"><small class="text-muted d-block">Previous Balance</small><p class="mb-0" id="viewBalPrevious">-</p></div>
+                                        <div class="col-6"><small class="text-muted d-block">P1 Balance</small><p class="mb-0" id="viewBalP1">-</p></div>
+                                        <div class="col-6"><small class="text-muted d-block">Advice to Pay</small><p class="mb-0" id="viewBalAdvice">-</p></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer border-0 bg-light">
+                    <button type="button" class="btn btn-secondary px-4" data-bs-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.7.3/dist/sweetalert2.all.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/choices.js/public/assets/scripts/choices.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jspdf-autotable@3.8.2/dist/jspdf.plugin.autotable.min.js"></script>
+    <script type="module" src="../../js/auth/sessionChecker.js"></script>
+    <script type="module" src="../../js/auth/sessionManager.js"></script>
+    <script type="module" src="../../js/finance/balances.js"></script>
+</body>
+</html>
+
+
